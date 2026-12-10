@@ -1,0 +1,373 @@
+<title>Gardna launch plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Fraunces:opsz,wght,SOFT@9..144,600..900,0..100&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VOICE work, warm: a launch plan the maker will run day by day
+   IDEA the batch calendar: Batch 01 as a numbered run from today to the first day of spring
+   PICTURE a timeline band at true scale, Dec to Mar, phases as colour fields and milestones as pins; then the profile mock-up
+   COLOUR brand pine leads, sun and tomato mark milestones, paper ground; dark theme on pine night
+   TYPE Fraunces soft heavy for headings, Figtree for text, Instrument Serif italic only inside mock-ups
+   LAYOUT title and finding with key figures; full-width timeline; then sections each with its own shape */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#0f1a15);--ink:light-dark(#1d1812,#efe7da);--soft:light-dark(#5d5345,#b4ab9c);--line:light-dark(#e2d6c2,#24352d);--card:light-dark(#fffaf1,#16241d);
+--pine:#12392b;--fern:#2f8f4e;--leaf:#7cc46a;--sun:#f6b530;--tomato:#ee5a2c;--paper:#f5ebda;--cork:#c99561}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,54px)} h2{font-size:clamp(26px,3vw,36px);margin-bottom:8px} h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 10px} .soft{color:var(--soft)} .lead{font-size:18px;color:var(--soft);max-width:68ch;margin-top:10px}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fig{background:var(--pine);color:var(--paper);border-radius:18px;padding:14px 16px}
+.fig b{display:block;font:800 clamp(26px,3vw,34px)/1 Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--sun)}
+.fig span{font-size:14px;color:#d9cfbd}
+/* timeline */
+.tl{position:relative;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 12px}
+.months{display:grid;grid-template-columns:var(--cols);font-size:13px;color:var(--soft);font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px}
+.phases{position:relative;height:64px;margin-top:10px}
+.ph{position:absolute;top:0;height:64px;border-radius:12px;padding:8px 10px;color:#fff;font-weight:800;font-size:14px;line-height:1.2;overflow:hidden}
+.ph small{display:block;font-weight:600;opacity:.9}
+.pins{position:relative;height:150px;margin-top:6px}
+.pin{position:absolute;top:0;width:0}
+.pin i{position:absolute;left:-1px;top:0;width:2px;height:var(--h);background:var(--ink);opacity:.35}
+.pin span{position:absolute;top:var(--h);transform:translateX(-12px);white-space:nowrap;font-size:13px;font-weight:700;background:var(--card);padding:2px 0}
+.pin span b{color:var(--tomato)}
+.pin.r span{transform:translateX(calc(-100% + 12px));text-align:right}
+.today{position:absolute;top:-6px;bottom:0;width:2px;background:var(--tomato)}
+.tl-scroll{overflow-x:auto}
+.tl-inner{min-width:760px}
+/* blockers */
+.blk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.bk .when{font:800 13px Figtree,sans-serif;color:var(--tomato)}
+.bk ul{margin:6px 0 0;padding-left:18px;display:grid;gap:5px;font-size:15px}
+/* social */
+.social{background:var(--pine);color:var(--paper)}
+.social h2,.social h3{color:var(--paper)}
+.social .soft{color:#cfc4b2}
+.soc{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+.phone{background:#fbf7f0;color:#1d1812;border-radius:36px;padding:14px;border:8px solid #0b241b;box-shadow:0 0 0 2px #2b5a47}
+.ph-top{display:flex;justify-content:space-between;font:700 12px Figtree,sans-serif;padding:0 8px 8px}
+.prof{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:4px 6px}
+.av{width:76px;height:76px;border-radius:50%;padding:3px;background:conic-gradient(var(--sun),var(--tomato),var(--leaf),var(--sun))}
+.av img{width:100%;height:100%;border-radius:50%;border:3px solid #fbf7f0;display:block;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12px}
+.stats b{display:block;font-size:16px}
+.bio{padding:8px 6px 0;font-size:13.5px;line-height:1.4}
+.bio b{font-size:14px}
+.bio a{color:#1b4f8f;text-decoration:none;font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 6px}
+.btns span{background:#efe6d6;border-radius:9px;text-align:center;font:700 13px Figtree,sans-serif;padding:7px}
+.hl{display:flex;gap:10px;padding:2px 6px 10px;overflow:hidden}
+.hl div{text-align:center;font-size:11px;width:56px;flex:none}
+.hl i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:2px solid #d9cdb9;margin-bottom:3px}
+.hl img{width:30px;height:30px}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:0 0 22px 22px;overflow:hidden}
+.t{aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;font:800 15px/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100;padding:8px}
+.t img.tp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t .k{position:absolute;top:6px;right:6px;width:16px;height:16px;z-index:2}
+.t .n{position:absolute;left:6px;bottom:5px;font:800 11px Figtree,sans-serif;color:#fff;z-index:2;background:rgba(0,0,0,.35);border-radius:6px;padding:1px 5px}
+.t em{font:italic 400 15px "Instrument Serif",serif}
+.t .petal{position:absolute;width:62%;opacity:.95}
+.posts{display:grid;gap:10px}
+.post{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px}
+.post .num{width:30px;height:30px;border-radius:9px;background:var(--sun);color:var(--pine);display:grid;place-items:center;font-weight:800}
+.post b{color:#fff}
+.post p{margin:2px 0 0;font-size:15px;color:#ddd3c2}
+.tag{display:inline-block;font:800 11px Figtree,sans-serif;border-radius:999px;padding:1px 7px;margin-left:6px;background:#2f6b55;color:#e9f3ec;vertical-align:2px}
+/* tables + cards */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:700}
+td.d{white-space:nowrap;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.pl{border-radius:16px;padding:14px;color:var(--pine)}
+.pl b{display:block;font:800 26px/1 Fraunces,serif;font-variation-settings:"SOFT" 100}
+.pl p{font-size:14px;margin:6px 0 0}
+.cap{white-space:pre-wrap;font:15px/1.55 Figtree,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0}
+.copy{height:40px;border:0;border-radius:999px;background:var(--sun);color:var(--pine);font:800 14px Figtree,sans-serif;padding:0 16px;cursor:pointer;margin-top:8px}
+.copy:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+ol.run{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ol.run li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+ol.run li b.d{color:var(--tomato)}
+.note{font-size:14px;color:var(--soft)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.sess{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.sess h3{font-size:19px;margin:0 0 2px}
+.sess .when{font:800 13px Figtree,sans-serif;color:var(--tomato)}
+.sess label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:15px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+.sess label:first-of-type{border-top:0}
+.sess input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--fern)}
+.sess b.n{color:var(--fern)}
+.sess .hero{font:800 11px Figtree,sans-serif;background:var(--sun);color:#12392b;border-radius:999px;padding:1px 7px;margin-left:4px}
+table.cal{min-width:760px}
+table.cal td{font-size:14px}
+table.cal td.wk{white-space:nowrap;font-weight:800}
+table.cal span.tp{display:inline-block;font:800 11px Figtree,sans-serif;background:#d7e8dc;color:#12392b;border-radius:999px;padding:1px 7px;margin-top:3px}
+@media(max-width:980px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.blk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.top,.soc,.two{grid-template-columns:minmax(0,1fr)}.phone{max-width:380px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}ol.run li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1>Batch 01 opens on Thursday 25 February and ships on the first day of spring.</h1>
+    <p class="lead">Ten weeks to build the waitlist in public, make the moulds and press the pods, then a 48-hour head start for the waitlist and a big moment with your friends in Italy. Here's the plan, the social pages, the first posts, a shot list and a week-by-week calendar.</p>
+  </div>
+  <div class="figs">
+    <div class="fig"><b>25</b><span>kits in Batch 01 (my suggestion, down from 40)</span></div>
+    <div class="fig"><b>250+</b><span>waitlist sign-ups to aim for by 22 Feb</span></div>
+    <div class="fig"><b>6–8</b><span>moulds ready by the end of January</span></div>
+    <div class="fig"><b>3</b><span>posts a week, plus stories most days</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="tl"><div class="tl-scroll"><div class="tl-inner" id="tl"></div></div></div>
+  <p class="note" style="margin-top:8px">The orange line is today. Phases and pins are drawn to scale, 8 December to 5 April.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What has to be true before Batch 01 opens</h2>
+  <p class="soft" style="max-width:72ch">Most of this is quiet work in December and January. The three hardest are moulds, real photos and a way to take payment.</p>
+  <div class="blk">
+    <div class="bk"><span class="when">By 20 December</span><h3>Proof it works</h3><ul>
+      <li>Test Trio pressed, planted and on a board</li>
+      <li>Fit, magnet hold and the watering cascade checked</li>
+      <li>First real photos and three short videos</li>
+      <li>Handles claimed, profile set up, first three posts ready</li></ul></div>
+    <div class="bk"><span class="when">By 31 January</span><h3>Ready to make 25 kits</h3><ul>
+      <li>6–8 moulds printed and bolted up (one pod per mould per day)</li>
+      <li>Node quotes back; 20 samples tested; first 300 ordered on a split order</li>
+      <li>Cork and latex for about 130 pods priced and lined up</li>
+      <li>Boxes, tape, stamp and cards for 25 kits</li></ul></div>
+    <div class="bk"><span class="when">By 19 February</span><h3>Ready to sell</h3><ul>
+      <li>Checkout: a Stripe payment link per kit, or a small shop</li>
+      <li>Privacy notice, delivery and returns pages on the site</li>
+      <li>Waitlist moved into Kit so launch emails can go out</li>
+      <li>Italy post agreed: date, link and what they'll show</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band social"><div class="wrap">
+  <h2>The social pages</h2>
+  <p class="soft" style="max-width:72ch">Instagram is home: it's where your friends' audience is and where people buy homeware from small makers. Post the same short videos to TikTok and YouTube Shorts for reach, and pin the photos on Pinterest, where people plan walls and gardens months ahead.</p>
+  <div class="soc">
+    <div class="phone" aria-label="Mock-up of the Gardna profile">
+      <div class="ph-top"><span>9:41</span><span>gardna</span><span>•••</span></div>
+      <div class="prof"><div class="av"><img src="icon.png" alt="Gardna icon"></div>
+        <div class="stats"><div><b>9</b>posts</div><div><b>0</b>followers</div><div><b>40</b>following</div></div></div>
+      <div class="bio"><b>Gardna</b><br>Little gardens for any wall. Cork pods that hold their own water, pressed by hand in England.<br>Batch 01: 25 kits, opening 25 Feb<br><a>gardna.co</a></div>
+      <div class="btns"><span>Follow</span><span>Message</span></div>
+      <div class="hl" id="hl"></div>
+      <div class="grid9" id="g9"></div>
+      <p style="font-size:12px;color:#6b6150;margin:8px 6px 0">Photo tiles show concept images for now. Swap in shots of the test wall.</p>
+    </div>
+    <div>
+      <h3>Profile</h3>
+      <div class="scroll"><table style="color:var(--paper)">
+        <tr><td class="d" style="color:var(--sun)">Handle</td><td>@gardna if it's free; otherwise @gardna.co or @gardnapods. Use the same one everywhere.</td></tr>
+        <tr><td class="d" style="color:var(--sun)">Picture</td><td>The orange tile icon. It reads at tiny sizes.</td></tr>
+        <tr><td class="d" style="color:var(--sun)">Link</td><td>gardna.co/?utm_source=instagram&amp;utm_medium=bio, so the waitlist records who came from the profile</td></tr>
+        <tr><td class="d" style="color:var(--sun)">Highlights</td><td>Batch 01, How it works, Plants, The making, Bigger walls. Covers are the petals on pine.</td></tr>
+      </table></div>
+      <h3 style="margin-top:18px">The first nine posts</h3>
+      <p class="soft">Three a week from when the Trio is planted, so the grid is full in early January. Numbers show the order, oldest first.</p>
+      <div class="posts" id="posts"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What to post about</h2>
+  <p class="soft" style="max-width:72ch">Five themes, roughly in these shares. Making videos travel furthest; batch news is what sells.</p>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="card">
+    <h2>A normal week</h2>
+    <div class="scroll"><table>
+      <tr><th>Day</th><th>Post</th><th>Example</th></tr>
+      <tr><td class="d">Monday</td><td>Making video, 15–30 s</td><td>Packing cork into the mould; the reveal</td></tr>
+      <tr><td class="d">Wednesday</td><td>Carousel or photo</td><td>Five plants that love a pod; kit sizes</td></tr>
+      <tr><td class="d">Friday</td><td>The satisfying one</td><td>Water trickling down; a cap clicking on</td></tr>
+      <tr><td class="d">Most days</td><td>3–5 stories</td><td>Workshop moments, polls, waitlist count</td></tr>
+      <tr><td class="d">Weekly</td><td>5 pins</td><td>Room photos linking to gardna.co</td></tr>
+    </table></div>
+    <p class="note" style="margin-top:10px">Film everything once, vertically, and cut it three ways. About two hours a week.</p>
+  </div>
+  <div class="card">
+    <h2>Measure four things</h2>
+    <div class="scroll"><table>
+      <tr><th>Number</th><th>Where</th><th>Aim by 22 Feb</th></tr>
+      <tr><td class="d">Waitlist sign-ups</td><td>Formspree, then Kit</td><td>250+</td></tr>
+      <tr><td class="d">Where they came from</td><td>the ref field</td><td>Know your best 2</td></tr>
+      <tr><td class="d">Saves and shares</td><td>post insights</td><td>Find what travels</td></tr>
+      <tr><td class="d">Followers</td><td>profile</td><td>800–1,500</td></tr>
+    </table></div>
+    <p class="note" style="margin-top:10px">Rule of thumb: a warm, small-batch waitlist buys at roughly 10–15%, so 25 kits needs about 200–250 people. These are typical ranges, not promises.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Launch week</h2>
+    <ol class="run">
+      <li><b class="d">Mon 22 Feb</b><span>Email the waitlist: "Batch 01 opens Thursday. You get 48 hours first." Story countdown starts.</span></li>
+      <li><b class="d">Wed 24 Feb</b><span>Last making video: 25 numbered kits stacked and ready. Italy collaborators tease it in their stories.</span></li>
+      <li><b class="d">Thu 25 Feb, 8am</b><span>Site status to "priority". Email the waitlist with the checkout link. Post the reveal.</span></li>
+      <li><b class="d">Thu–Fri</b><span>Stories every few hours: kits left, first walls going to new homes, answer every message.</span></li>
+      <li><b class="d">Sat 27 Feb, 8am</b><span>Open to everyone. Italy collab post goes live with its own tagged link. Status to "open".</span></li>
+      <li><b class="d">When it sells out</b><span>Status to "sold out": the form becomes the priority list for Batch 02. Post a thank-you.</span></li>
+      <li><b class="d">Sat 20 Mar</b><span>First day of spring: Batch 01 dispatched, each box numbered. Ask buyers for a photo of their wall.</span></li>
+    </ol>
+    <p class="note" style="margin-top:10px">UK law expects pre-orders to arrive within 30 days unless you agree a date, so put "dispatched from 20 March" at checkout. Orders from 25 Feb are then well within it.</p>
+  </div>
+  <div>
+    <h2>Your friends in Italy</h2>
+    <div class="card">
+      <p>Their audience is the biggest lever you have, so give it the best possible moment.</p>
+      <ul style="margin:0;padding-left:18px;display:grid;gap:6px">
+        <li><b>Send them a Ten, or a bigger wall</b>, as early as you can press it, planted with herbs they'll actually use.</li>
+        <li><b>A collab post</b> (it shows on both profiles) on the day Batch 01 opens to everyone, plus stories the day before.</li>
+        <li><b>A link of their own:</b> gardna.co/?utm_source=instagram&amp;utm_campaign=italy, so you can see exactly what it did.</li>
+        <li><b>Caption in Italian and English.</b> I can write both.</li>
+        <li><b>Decide on shipping first.</b> Most of their followers are in Italy, and Batch 01 is UK-only. Either open a short Italy waitlist and ship there from Batch 02, or sort EU delivery first (postage and import VAT, which can be prepaid on orders under €150).</li>
+      </ul>
+      <p class="note" style="margin-top:10px">If their build doesn't resume until later in February, keep the date flexible: the waitlist opening doesn't depend on it, but the public day can move to match.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Emails</h2>
+    <div class="scroll"><table>
+      <tr><th>When</th><th>Email</th></tr>
+      <tr><td class="d">On sign-up</td><td>Welcome: what a pod is, what Batch 01 is, the first photos</td></tr>
+      <tr><td class="d">Early Jan</td><td>Behind the scenes: the test wall, a plant guide</td></tr>
+      <tr><td class="d">Early Feb</td><td>The date: "Batch 01 opens 25 Feb, 25 kits"</td></tr>
+      <tr><td class="d">22 Feb</td><td>Thursday, 8am, 48 hours for you first</td></tr>
+      <tr><td class="d">25 Feb</td><td>It's open: checkout link and kits left</td></tr>
+      <tr><td class="d">26 Feb</td><td>Last day of the head start</td></tr>
+      <tr><td class="d">Sold out</td><td>Thank you, and the Batch 02 priority list</td></tr>
+    </table></div>
+    <p class="note" style="margin-top:10px">Sign-ups go to Formspree today. Before February, set up Kit, import them, and add the form ID to the site so new sign-ups go straight there.</p>
+  </div>
+  <div>
+    <h2>Ready-to-post captions</h2>
+    <pre class="cap" id="cap1">Hello, little garden.
+
+This is the first Gardna wall: three cork pods, pressed by hand in our workshop in England, planted with basil, thyme and strawberries.
+
+Each pod holds its own water and passes the extra down to the one below, so you only ever water the top.
+
+Batch 01 is 25 numbered kits, opening in February. Link in bio for the waitlist.</pre>
+    <button type="button" class="copy" data-copy="cap1">Copy caption</button>
+    <pre class="cap" id="cap9" style="margin-top:12px">Batch 01: 25 kits, each one numbered.
+
+Pressed by hand in February, posted on the first day of spring.
+The waitlist gets 48 hours first, from Thursday 25 February.
+
+Link in bio to join.</pre>
+    <button type="button" class="copy" data-copy="cap9">Copy caption</button>
+    <span class="note" id="copied" role="status"></span>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="content"><div class="wrap">
+  <h2>Shot list: film it once, post it for weeks</h2>
+  <p class="soft" style="max-width:74ch">Everything below comes from four sessions with the test Trio. Tick shots off as you get them. Film vertically, by a window, phone on a tripod; hold still for two seconds at the start and end of every clip, and keep the sound. Take a landscape photo of every set-up too, for the website.</p>
+  <div class="shots" id="shots"></div>
+  <p class="note" style="margin-top:8px">Ticks are saved in this browser only.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Week by week to launch</h2>
+  <p class="soft" style="max-width:74ch">The first 30 posts, numbered. Each slot names the template on the <a href="https://claude.ai/artifact/NQBRGfQa5C3Z9JqgyYN4qk">social templates canvas</a> and the shots it uses (numbers from the list above). Every post is written out in full, with scripts, slides and captions, on <a href="https://claude.ai/artifact/QonLrmQZUSfPSiP45D49ZN">the first 30 posts</a>. Start when the Trio is planted; if that slips a week, slide everything along.</p>
+  <div class="scroll"><table class="cal" id="cal"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap card">
+  <h2>Why 25 kits, not 40</h2>
+  <p>A typical mix (mostly Fives, some Trios and Tens) averages about five pods a kit. 25 kits is about 125 pods; 40 kits is about 200. With one pod per mould per day, 7 moulds pressing five days a week make 125 pods in under four weeks, which fits between the opening and the first day of spring. 200 would need 10 or more moulds or a later ship date.</p>
+  <p class="note" style="margin:0">Selling out 25 also beats 30 of 40 left: it fills the Batch 02 priority list. If moulds and orders run ahead, raise it to 40 in the site settings. The site shows 40 today; it's one number to change.</p>
+</div></section>
+
+<script>
+{
+const D0 = new Date(2026, 11, 8), D1 = new Date(2027, 3, 5), span = D1 - D0, pc = d => ((d - D0) / span * 100).toFixed(2) + '%';
+const months = [['Dec', new Date(2026, 11, 8)], ['Jan', new Date(2027, 0, 1)], ['Feb', new Date(2027, 1, 1)], ['Mar', new Date(2027, 2, 1)], ['Apr', new Date(2027, 3, 1)]];
+const cols = months.map((m, i) => ((months[i + 1] ? months[i + 1][1] : D1) - m[1]) / span * 100 + 'fr').join(' ');
+const phases = [
+  [new Date(2026, 11, 8), new Date(2026, 11, 21), '#2f8f4e', 'Prove it', 'test Trio, photos'],
+  [new Date(2026, 11, 21), new Date(2027, 1, 22), '#12392b', 'Build in public', 'waitlist, moulds, nodes'],
+  [new Date(2027, 1, 22), new Date(2027, 2, 1), '#ee5a2c', 'Open', 'launch week'],
+  [new Date(2027, 2, 1), new Date(2027, 2, 20), '#c99561', 'Press Batch 01', '125 pods'],
+  [new Date(2027, 2, 20), new Date(2027, 3, 5), '#f6b530', 'Ship', 'walls go up']
+];
+const pins = [
+  [new Date(2026, 11, 11), 'Test Trio pressed', 34], [new Date(2027, 0, 8), '<b>9</b> posts live', 92], [new Date(2027, 0, 31), '<b>6–8</b> moulds ready', 34],
+  [new Date(2027, 1, 22), 'Launch email', 92], [new Date(2027, 1, 25), '<b>Opens</b> to waitlist', 34], [new Date(2027, 1, 27), 'Italy post, open to all', 118], [new Date(2027, 2, 20), '<b>Ships</b>, first day of spring', 64]
+];
+const ph = phases.map(([a, b, c, t, s]) => `<div class="ph" style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)} - 3px);background:${c}${c === '#f6b530' || c === '#c99561' ? ';color:#12392b' : ''}">${t}<small>${s}</small></div>`).join('');
+const pn = pins.map(([d, t, h]) => `<div class="pin${(d - D0) / span > .8 ? ' r' : ''}" style="left:${pc(d)};--h:${h}px"><i></i><span>${t}</span></div>`).join('');
+document.getElementById('tl').innerHTML = `<div class="months" style="--cols:${cols}">${months.map(m => `<span>${m[0]}</span>`).join('')}</div><div class="phases">${ph}<div class="today" style="left:0"></div></div><div class="pins">${pn}</div>`;
+
+const hls = [['Batch 01', 'sun'], ['How it works', 'leaf'], ['Plants', 'fern'], ['Making', 'tomato'], ['Big walls', 'paper']];
+document.getElementById('hl').innerHTML = hls.map(([t, c]) => `<div><i style="background:#12392b"><img src="petal-${c}.png" alt=""></i>${t}</div>`).join('');
+
+const REEL = '<svg class="k" viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M6.5 5.2v5.6l4.4-2.8z" fill="#fff"/></svg>';
+const CAR = '<svg class="k" viewBox="0 0 16 16"><rect x="4" y="1" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="1" y="4" width="11" height="11" rx="2" fill="rgba(0,0,0,.25)" stroke="#fff" stroke-width="1.6"/></svg>';
+// posting order 1 (oldest) to 9 (newest); the grid shows newest first
+const P = [
+  {k: REEL, img: 'wall.webp', t: 'Hello, little garden', type: 'Reel', d: 'The test Trio, planted, slow pan from the side. Caption below.'},
+  {k: CAR, bg: '#12392b', fg: '#f5ebda', petal: 'sun', html: 'What is a<br>Gardna pod?', t: 'What is a Gardna pod?', type: 'Carousel', d: 'Six slides: cork, the water tank, the overflow, three plant pockets, oak nodes, kit sizes.'},
+  {k: REEL, img: 'pod.webp', t: 'Pressed by hand', type: 'Reel', d: 'Cork and latex into the mould, bolts on, the reveal next morning. Timelapse plus one real-time moment.'},
+  {bg: '#c99561', fg: '#12392b', html: '<em>bark, sap</em><br>and oak.<br><em>that\'s it.</em>', t: 'Bark, sap and oak', type: 'Photo', d: 'A macro of cork granules beside a sprig of oak and a drop of latex.'},
+  {k: REEL, bg: '#3a9bd6', fg: '#fff', html: 'water the<br>top one<br>only', t: 'Water the top one', type: 'Reel', d: 'Fill the top pod; water appears in the pods below. The satisfying one: keep it under 15 seconds.'},
+  {k: CAR, bg: '#f5ebda', fg: '#12392b', petal: 'leaf', html: 'Trio · Five<br>· Ten', t: 'Three sizes', type: 'Carousel', d: 'Each kit drawn on a wall, then on real walls: hallway, kitchen, balcony.'},
+  {k: REEL, bg: '#f6b530', fg: '#12392b', html: '<em>click.</em>', t: 'Click', type: 'Reel', d: 'Close-up: the oak cap meets the screw head and snaps on. Sound on.'},
+  {img: 'kitchen.webp', t: 'Kitchen herbs', type: 'Photo', d: 'Basil and thyme a step from the chopping board. Real photo from the test wall.'},
+  {bg: '#ee5a2c', fg: '#fff', petal: 'paper', html: 'Batch 01<br><em>25 kits</em>', t: 'Batch 01', type: 'Graphic', d: 'The announcement: 25 numbered kits, waitlist first, opening 25 Feb. Caption below.'}
+];
+document.getElementById('g9').innerHTML = P.map((p, i) => ({p, n: i + 1})).reverse().map(({p, n}) => `<div class="t" style="background:${p.bg || '#ccc'};color:${p.fg || '#fff'}">${p.img ? `<img class="tp" src="${p.img}" alt="">` : ''}${p.petal ? `<img class="petal" src="petal-${p.petal}.png" alt="" style="right:-18%;bottom:-14%">` : ''}${p.k || ''}<span style="position:relative;z-index:1">${p.html || ''}</span><span class="n">${n}</span></div>`).join('');
+document.getElementById('posts').innerHTML = P.map((p, i) => `<div class="post"><span class="num">${i + 1}</span><div><b>${p.t}</b><span class="tag">${p.type}</span><p>${p.d}</p></div></div>`).join('');
+
+const pillars = [['30%', 'The making', 'Pressing, moulds, numbering, packing. Your hands, the workshop, real sound.', '#f6b530'], ['25%', 'Growing', 'What to plant, watering, things sprouting, a strawberry ripening.', '#7cc46a'], ['20%', 'On real walls', 'Kitchens, hallways, rented flats, offices. Before and after.', '#f5ebda'], ['15%', 'Batch news', 'Countdowns, kits left, sold out, the priority list.', '#ee5a2c'], ['10%', 'Why cork', 'Harvested bark, natural latex, oak, no plastic.', '#c99561']];
+document.getElementById('pillars').innerHTML = pillars.map(([n, t, d, c]) => `<div class="pl" style="background:${c}${c === '#ee5a2c' ? ';color:#fff' : ''}"><b>${n}</b><strong>${t}</strong><p>${d}</p></div>`).join('');
+
+const SH = [
+  {h: 'Pressing days', w: 'this week, each pressing', s: [
+    [1, 'Hands mixing cork and latex, from above', 0], [2, 'Packing cork into the mould, side-on', 0], [3, 'Bolting the back on: the sound of the spanner', 0],
+    [4, 'Next morning: pushing the pod out of the sleeve, slow-mo', 1], [5, 'The fresh pod on the bench, then a macro of the cork', 0], [6, 'A timelapse of one whole pressing', 0]]},
+  {h: 'Nodes and fitting', w: 'when the test nodes are printed', s: [
+    [7, 'Close-up: the cap meeting the screw head and clicking on, sound on', 1], [8, 'Pencil through the template onto the board', 0],
+    [9, 'Screwing a body on', 0], [10, 'A pod sliding onto the arms', 1], [11, 'Wide: the board with three empty pods', 0]]},
+  {h: 'Planting day', w: 'as soon as all three are up', s: [
+    [12, 'Hands planting basil and a strawberry into the pockets', 0], [13, 'Watering the top pod, filmed so the pods below are in shot', 1],
+    [14, 'The planted Trio: one 4:5 portrait, one landscape, by a window', 1], [15, 'Details: leaves against cork, the oak caps', 0], [16, 'The Trio in a real room, kitchen if you can', 0]]},
+  {h: 'Every few days', w: 'from planting to launch', s: [
+    [17, 'The same photo from the same spot (mark the tripod) for a growth timelapse', 1], [18, 'Strawberries flowering and ripening, close-up', 0],
+    [19, 'You, 30 seconds: why you started Gardna, in the workshop', 1], [20, 'Each new mould coming off the printer, stacked up', 0]]}
+];
+let ticks = {}; try { ticks = JSON.parse(localStorage.getItem('gardna-shots') || '{}'); } catch (e) {}
+document.getElementById('shots').innerHTML = SH.map(g => `<div class="sess"><span class="when">${g.w}</span><h3>${g.h}</h3>${g.s.map(([n, t, hero]) => `<label><input type="checkbox" data-shot="${n}"${ticks[n] ? ' checked' : ''}><span><b class="n">${n}</b> ${t}${hero ? '<span class="hero">key shot</span>' : ''}</span></label>`).join('')}</div>`).join('');
+document.getElementById('shots').addEventListener('change', e => { const n = e.target.dataset.shot; if (!n) return; ticks[n] = e.target.checked; try { localStorage.setItem('gardna-shots', JSON.stringify(ticks)); } catch (err) {} });
+const CAL = [["14 Dec", ["1. Hello, little garden", "Reel cover + Photo post", "14, 13, 15"], ["2. What is a Gardna pod?", "Carousel cover, slide, last slide", "5, 10, 13, 14"], ["3. Pressed by hand", "Reel cover", "1, 2, 3, 4"]], ["21 Dec", ["4. Water the top one", "Reel cover", "13"], ["5. Bark, sap and oak", "Big line", "5, 15"], ["", "", ""]], ["28 Dec", ["6. Click", "Reel cover", "7, 10"], ["7. Trio, Five or Ten", "Carousel cover, slide, last slide", "16"], ["", "", ""]], ["4 Jan", ["8. Why I make them", "Reel cover", "19"], ["9. Kitchen herbs", "Photo post", "16"], ["10. Batch 01: the announcement", "Batch announcement", ""]], ["11 Jan", ["11. How the water works", "Carousel cover, slide, last slide", "13"], ["12. Plant of the week: basil", "Plant card", "12, 15"], ["13. Four weeks in", "Photo post", "17"]], ["18 Jan", ["14. Renting? The board", "Carousel cover, slide, last slide", "8–11"], ["15. One mould becomes seven", "Reel cover", "20"], ["16. Herbs or strawberries?", "Story question (as feed) + Plant card", "14, 18"]], ["25 Jan", ["17. Fitting in a minute", "Reel cover", "8, 9, 10, 7"], ["18. Plant of the week: strawberries", "Plant card", "18"], ["19. Why cork?", "Carousel cover, slide, last slide", "5"]], ["1 Feb", ["20. The date", "Batch announcement", ""], ["21. Seven weeks of growth", "Reel cover", "17"], ["22. What's in the box", "Carousel cover, slide, last slide", ""]], ["8 Feb", ["23. Bigger walls", "Photo post", ""], ["24. Your questions, answered", "Carousel cover, slide, last slide", ""], ["25. Getting ready", "Reel cover", ""]], ["15 Feb", ["26. Numbered", "Photo post", ""], ["27. Plant of the week: ferns", "Plant card", ""], ["28. A wall for every room", "Carousel cover, slide, last slide", ""]], ["22 Feb", ["Stories only: the launch email goes out", "", ""], ["Thu 25: 29. Batch 01 is open", "Reel cover + Story kits left", ""], ["Sat 27: 30. Open to everyone (with Italy)", "Reel cover", ""]]];
+document.getElementById('cal').innerHTML = '<tr><th>Week of</th><th>Monday</th><th>Wednesday</th><th>Friday</th></tr>' + CAL.map(([w, ...d]) => `<tr><td class="wk">${w}</td>${d.map(([t, tp, sh]) => `<td>${t ? `<b>${t}</b>` : ''}${tp ? `<br><span class="tp">${tp}</span>` : ''}${sh ? `<br><span class="soft">shots ${sh}</span>` : ''}</td>`).join('')}</tr>`).join('');
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const s = document.getElementById('copied');
+  try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); s.textContent = ' Copied.'; }
+  catch (e) { s.textContent = ' Copy did not work here. Select the text instead.'; }
+}));
+}
+</script>

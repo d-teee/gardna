@@ -1,0 +1,18 @@
+Notes for the next mould print (from the v3.1 test assembly, 10 Dec 2026)
+
+- Sleeve: leave as it is.
+- Front plate and back piece: the parts that slot inside the sleeve are too tight and needed
+  sanding. Shrink their outer edge all the way round (about 0.3 mm per side to start) so they
+  slide in without sanding.
+- Demoulding worry: snug fit may make the parts hard to separate after pressing. Check how
+  the first press comes apart before deciding on more clearance or pull/jack points.
+- Recipe to confirm after the press: how much of each cork grade and latex was left over.
+
+Press 2 (first in the v3.1 mould, 10 Dec 2026)
+- Mix as planned: about 3.8 L loose cork (2 L coarse 3-7 mm, 1.25 L fine, 0.5 L dust)
+  and about 480 ml latex, split into stage 1 (front) and stage 2 (walls and back).
+- All of it went in. The mix looked well coated, so the latex ratio seemed right.
+- Felt it could take a little more and a harder press: try about 4 L loose next time,
+  with latex scaled to about 500 ml.
+- Plan: 24 h in the mould, demould, then about a day in the airing cupboard.
+- To check: does it demould cleanly, is it dense enough, does it hold water.

@@ -1,0 +1,176 @@
+<title>Gardna kit economics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Fraunces:opsz,wght,SOFT@9..144,600..900,0..100&display=swap">
+<style>
+/* VOICE work: a costing sheet a maker keeps open while getting quotes
+   IDEA a packing-and-costing card from a small workshop: each kit's box, then where its price goes
+   PICTURE one split bar per kit (price broken into cork and latex, nodes, box, post, fees, your time, profit), redrawn as inputs change
+   COLOUR pine ink on warm paper; cost segments in muted tones, profit in fern, labour in sun
+   TYPE Fraunces for the headline and kit names, Figtree for everything else
+   LAYOUT headline + finding; preset switch and inputs; three kit cards with box and bar; month view; notes and sources */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#12100d);--ink:light-dark(#1d1812,#f1eadf);--soft:light-dark(#5d5345,#b9ad9b);--line:light-dark(#e2d6c2,#2e2821);--card:light-dark(#fffaf1,#1b1813);
+--pine:light-dark(#12392b,#9fd4b4);--fern:#2f8f4e;--sun:#f6b530;--tomato:#ee5a2c;--c1:light-dark(#8c6a45,#b08b62);--c2:light-dark(#b9946a,#8d7150);--c3:light-dark(#d9c3a2,#6b5944);--c4:light-dark(#9aa6ad,#5f6a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,4.6vw,50px)/1.05 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.02em;margin:0 0 10px;max-width:22ch}
+h2{font:800 26px/1.1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;margin:0}
+.lead{margin:0;max-width:70ch;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:end}
+.seg{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--ink);height:40px;padding:0 16px;border-radius:999px;font:700 15px Figtree,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pine);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.inputs label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+.inputs input{font:16px Figtree,sans-serif;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.inputs input:focus{outline:2px solid var(--fern);border-color:transparent}
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.kit{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;align-content:start}
+.kh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kh h2{font-size:28px}
+.kh .price{font:800 26px Figtree,sans-serif;white-space:nowrap}
+.boxfig{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px;align-items:center}
+.boxfig svg{width:100%;height:auto}
+.boxfig p{margin:0;font-size:14px;color:var(--soft)}
+.boxfig b{color:var(--ink)}
+.bar{display:flex;height:34px;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%}
+.rows{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px}
+.rows span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows .tot{font-weight:800;border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+.big{display:flex;gap:16px;flex-wrap:wrap}
+.big div{display:grid}
+.big b{font:800 28px Figtree,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{font-size:13px;color:var(--soft)}
+.month{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.notes ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.notes h3{margin:0;font-size:18px}
+.src{font-size:14px;color:var(--soft)}
+.src a{color:var(--pine)}
+@media(max-width:980px){.kits{grid-template-columns:minmax(0,1fr)}.kit{max-width:640px}}
+@media(max-width:720px){.top,.month,.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="headline">Every kit makes money today, and bulk cork roughly doubles it</h1>
+      <p class="lead">Per-kit costs for a Trio, Five and Ten patch, from your first-pressing recipe, retail prices found online and Royal Mail's 2026 online rates. Your time is counted as a cost, so "profit" is what's left after paying yourself. Every figure below is editable.</p>
+    </div>
+    <div><div class="seg" role="group" aria-label="Price set"><button type="button" data-preset="today" aria-pressed="true">Today: retail tubs</button><button type="button" data-preset="scale" aria-pressed="false">At scale: bulk bags</button></div></div>
+  </div>
+  <div class="inputs" id="inputs"></div>
+
+  <div class="kits" id="kits"></div>
+
+  <div class="month">
+    <div>
+      <h2>A month at capacity</h2>
+      <p class="lead" style="margin-top:6px">About 160 pods a month: your two hours per ten pods, four days a week. Set the mix of kits sold.</p>
+      <div class="inputs" id="mixInputs" style="margin-top:12px"></div>
+    </div>
+    <div>
+      <div class="big" id="monthBig"></div>
+      <div class="rows" id="monthRows" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap notes">
+  <div>
+    <h3>What moves the numbers</h3>
+    <ul>
+      <li><b>Cork is the biggest cost today.</b> Retail tubs cost about £2.06 a litre before VAT, and each pod takes about 3.6 litres. Bulk granules are sold by the big bag on quotes, and cork suppliers say granule size barely changes the price. Get a quote: the "at scale" price here is my estimate until you have one.</li>
+      <li><b>Shipping barely changes with size.</b> All three boxes fit Royal Mail's medium parcel and stay under 10 kg, so a Ten ships for the same as a Trio. That's why the bigger kits carry free shipping here.</li>
+      <li><b>Your time is the other big cost.</b> At 18 minutes a pod, 2 a node and 15 to pack, a Five takes a bit over two hours. A mixer and batch-made nodes cut that most.</li>
+      <li><b>VAT.</b> Below the £90k turnover threshold you don't charge VAT, but 160 pods a month is about £60–70k a year, close enough to plan for. Set prices you can keep once 20% VAT comes out of them: the switch in the inputs shows that case.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Boxes and what's not counted</h3>
+    <ul>
+      <li><b>Packing:</b> pods lie flat in stacks, back to front, with a corrugated pad between each. Two stacks sit side by side, flat to flat. The card template lies in the bottom, and the nodes go in a paper bag in the gap.</li>
+      <li><b>Patch board:</b> add-on for the Trio and Five, about £8–12 of birch ply and cleat plus 25 minutes. A Five on a board ships in a 54 × 45 × 25 cm box, still a medium parcel. A Ten board is too big for that box.</li>
+      <li><b>Not counted:</b> plants (kits ship empty for now; a plug pack is a later add-on), photography, ads, the Shopify plan (about £25 a month), returns and breakages. Add 5–10% to costs for those once you're selling.</li>
+      <li><b>Abroad:</b> Europe and the US cost several times more to post, and Europe needs VAT and safety paperwork. Collect those countries on the waitlist first.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band src" style="padding-top:0"><div class="wrap">
+  Sources: <a href="https://www.royalmail.com/current-postage-prices/online-parcel-price-reduction">Royal Mail 2026 online parcel prices</a> · <a href="https://evri.com/our-services/our-prices">Evri prices</a> · <a href="https://www.flints.co.uk/product/All/PROCORK37">Flints cork granules, 12 L tub</a> · <a href="https://www.corklink.com/?p=1766">Corklink on bulk granule pricing</a> · <a href="https://www.flints.co.uk/product/All/FHSDP05">Flints dipping latex, 5 L</a> · <a href="https://www.ebay.co.uk/p/1412676440">Polycraft liquid latex, 5 L</a>. Pod recipe from your first pressing (about 3.5 L of loose granules and 0.4–0.5 L of latex per pod). Node and packaging costs are my estimates.
+</div></section>
+
+<script>
+{
+const PRESETS = {
+  today: {cork: 2.47, latex: 7.0, corkL: 3.6, latexL: 0.45, podOther: 0.4, node: 0.40, ship: 7.35, packMul: 1, feePct: 2, rate: 15, vat: 0},
+  scale: {cork: 0.60, latex: 4.0, corkL: 3.6, latexL: 0.45, podOther: 0.4, node: 0.30, ship: 5.90, packMul: 0.75, feePct: 2, rate: 15, vat: 0}
+};
+const FIELDS = [['cork','Cork, £ per litre',0.05],['latex','Latex, £ per litre',0.5],['corkL','Cork per pod, litres',0.1],['latexL','Latex per pod, litres',0.05],['node','Node materials, £ each',0.05],['ship','Postage per box, £',0.1],['feePct','Card fees, % (+25p)',0.1],['rate','Your time, £ per hour',1],['vat','VAT registered (1 = yes)',1]];
+const KITS = [
+  {id: 'Trio', pods: 3, nodes: 7, price: 105, shipCharge: 6.95, pack: 3.0, box: [27, 25, 34], kg: 2.6, stacks: [3]},
+  {id: 'Five', pods: 5, nodes: 12, price: 165, shipCharge: 0, pack: 3.8, box: [42, 25, 34], kg: 4.0, stacks: [3, 2]},
+  {id: 'Ten', pods: 10, nodes: 20, price: 310, shipCharge: 0, pack: 4.8, box: [42, 25, 54], kg: 7.4, stacks: [5, 5]}
+];
+const MIN = {pod: 18, node: 2, pack: 15};
+let S = Object.assign({}, PRESETS.today), MIX = {Trio: 12, Five: 14, Ten: 5};
+const gbp = v => (v < 0 ? '−£' : '£') + Math.abs(v).toFixed(2).replace(/\.00$/, '');
+const gbp0 = v => (v < 0 ? '−£' : '£') + Math.round(Math.abs(v)).toLocaleString('en-GB');
+const SEG = [['Cork and latex','var(--c1)'],['Nodes','var(--c2)'],['Box and packing','var(--c3)'],['Postage','var(--c4)'],['Card fees','var(--tomato)'],['Your time','var(--sun)'],['Profit','var(--fern)']];
+function calc(k) {
+  const priceIn = k.price + k.shipCharge;
+  const revenue = S.vat ? priceIn / 1.2 : priceIn;
+  const mat = k.pods * (S.corkL * S.cork + S.latexL * S.latex + S.podOther);
+  const nodes = k.nodes * S.node, pack = k.pack * S.packMul, post = S.ship, fees = priceIn * S.feePct / 100 + 0.25;
+  const mins = k.pods * MIN.pod + k.nodes * MIN.node + MIN.pack, time = mins / 60 * S.rate;
+  const costs = [mat, nodes, pack, post, fees, time], cost = costs.reduce((a, b) => a + b, 0);
+  return {priceIn, revenue, costs, cost, profit: revenue - cost, mins, perHour: (revenue - cost + time) / (mins / 60)};
+}
+function boxSvg(k) {
+  const [w, d, h] = k.box, sc = 2.2, W = w * sc, H = h * sc;
+  let pods = '';
+  k.stacks.forEach((n, si) => { for (let j = 0; j < n; j++) { const x = 8 + si * (W - 16) / k.stacks.length, y = H + 4 - (j + 1) * (H - 8) / Math.max(...k.stacks);
+    pods += `<rect x="${(x + 2).toFixed(1)}" y="${(y + 2).toFixed(1)}" width="${((W - 16) / k.stacks.length - 4).toFixed(1)}" height="${((H - 8) / Math.max(...k.stacks) - 4).toFixed(1)}" rx="3" fill="var(--c2)"/>`; } });
+  return `<svg viewBox="-2 -2 ${W + 4} ${H + 18}" role="img" aria-label="${k.id} box, side view, ${k.pods} pods in ${k.stacks.length} stack${k.stacks.length > 1 ? 's' : ''}"><rect x="0" y="0" width="${W}" height="${H + 8}" rx="4" fill="none" stroke="var(--ink)" stroke-width="2"/>${pods}<text x="${W / 2}" y="${H + 16}" text-anchor="middle" font-size="9" fill="var(--soft)">side view</text></svg>`;
+}
+function render() {
+  document.getElementById('kits').innerHTML = KITS.map(k => {
+    const r = calc(k), parts = [...r.costs, Math.max(0, r.profit)], tot = parts.reduce((a, b) => a + b, 0);
+    return `<article class="kit"><div class="kh"><h2>${k.id}</h2><span class="price">${gbp(k.price)}${k.shipCharge ? ` <span style="font-size:15px;font-weight:600;color:var(--soft)">+ ${gbp(k.shipCharge)} post</span>` : ' <span style="font-size:15px;font-weight:600;color:var(--soft)">free post</span>'}</span></div>
+      <div class="boxfig">${boxSvg(k)}<p><b>${k.pods} pods, ${k.nodes} nodes</b>, card template<br>Box ${k.box.join(' × ')} cm, about ${k.kg} kg<br>Royal Mail medium parcel, under 10 kg</p></div>
+      <div class="bar" role="img" aria-label="Where the price goes">${parts.map((v, i) => `<i style="width:${(100 * v / tot).toFixed(2)}%;background:${SEG[i][1]}" title="${SEG[i][0]} ${gbp(v)}"></i>`).join('')}</div>
+      <div class="rows">${SEG.slice(0, 6).map(([n, c], i) => `<span><i class="sw" style="background:${c}"></i>${n}${i === 5 ? ` (${Math.round(r.mins)} min)` : ''}</span><span>${gbp(r.costs[i])}</span>`).join('')}
+        <span class="tot">${S.vat ? 'Takings after VAT' : 'Customer pays'}</span><span class="tot">${gbp(r.revenue)}</span>
+        <span class="tot" style="color:var(--fern)"><i class="sw" style="background:var(--fern)"></i>Profit after paying yourself</span><span class="tot" style="color:var(--fern)">${gbp(r.profit)} · ${Math.round(100 * r.profit / r.revenue)}%</span>
+        <span>What your time earns, all in</span><span>${gbp(r.perHour)}/h</span></div>
+    </article>`;
+  }).join('');
+  let rev = 0, prof = 0, pods = 0, mins = 0, mat = 0;
+  KITS.forEach(k => { const n = MIX[k.id] || 0, r = calc(k); rev += n * r.revenue; prof += n * r.profit; pods += n * k.pods; mins += n * r.mins; mat += n * (r.costs[0] + r.costs[1]); });
+  document.getElementById('monthBig').innerHTML = `<div><b>${gbp0(rev)}</b><span>takings</span></div><div><b style="color:var(--fern)">${gbp0(prof)}</b><span>profit after paying yourself</span></div><div><b>${pods}</b><span>pods</span></div><div><b>${Math.round(mins / 60)} h</b><span>your hours</span></div>`;
+  document.getElementById('monthRows').innerHTML = `<span>Paid to you at ${gbp(S.rate)}/h</span><span>${gbp0(mins / 60 * S.rate)}</span><span>Cork, latex and node materials</span><span>${gbp0(mat)}</span><span>Takings over a year</span><span>${gbp0(rev * 12)}</span>${pods > 170 ? `<span style="color:var(--tomato)">More pods than about 160 a month needs more moulds or time</span><span></span>` : ''}`;
+  const t = KITS.map(k => calc(k));
+  document.getElementById('headline').textContent = t.every(r => r.profit > 0) ? 'Every kit makes money after paying you, and cork is the big lever' : 'Some kits lose money at these figures';
+}
+function inputs() {
+  document.getElementById('inputs').innerHTML = FIELDS.map(([k, l, st]) => `<label for="in-${k}">${l}<input id="in-${k}" type="number" step="${st}" min="0" value="${S[k]}"></label>`).join('') +
+    KITS.map(k => `<label for="pr-${k.id}">${k.id} price, £<input id="pr-${k.id}" type="number" step="1" min="0" value="${k.price}"></label>`).join('');
+  FIELDS.forEach(([k]) => document.getElementById('in-' + k).addEventListener('input', e => { const v = parseFloat(e.target.value); if (!isNaN(v)) { S[k] = v; render(); } }));
+  KITS.forEach(k => document.getElementById('pr-' + k.id).addEventListener('input', e => { const v = parseFloat(e.target.value); if (!isNaN(v)) { k.price = v; render(); } }));
+}
+document.getElementById('mixInputs').innerHTML = KITS.map(k => `<label for="mx-${k.id}">${k.id} kits a month<input id="mx-${k.id}" type="number" step="1" min="0" value="${MIX[k.id]}"></label>`).join('');
+KITS.forEach(k => document.getElementById('mx-' + k.id).addEventListener('input', e => { const v = parseInt(e.target.value, 10); MIX[k.id] = isNaN(v) ? 0 : v; render(); }));
+document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-preset]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  S = Object.assign({}, PRESETS[b.dataset.preset]); inputs(); render();
+}));
+inputs(); render();
+}
+</script>

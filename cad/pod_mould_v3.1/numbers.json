@@ -1,0 +1,118 @@
+{
+ "sleeve": {
+  "mm": [
+   276,
+   145,
+   256
+  ],
+  "ml": 1170,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "front_plate": {
+  "mm": [
+   276,
+   78,
+   258
+  ],
+  "ml": 922,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "back": {
+  "mm": [
+   276,
+   43,
+   256
+  ],
+  "ml": 780,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "plunger": {
+  "mm": [
+   116,
+   56,
+   223
+  ],
+  "ml": 382,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "press_block": {
+  "mm": [
+   218,
+   60,
+   191
+  ],
+  "ml": 431,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "strike_bar": {
+  "mm": [
+   290,
+   16,
+   59
+  ],
+  "ml": 100,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "pin_x3": {
+  "mm": [
+   42,
+   81,
+   83
+  ],
+  "ml": 59,
+  "valid": true
+ },
+ "pod": {
+  "solid_litres": 2.18,
+  "valid": true,
+  "socket_open_into_hollow_pct": [
+   57,
+   100,
+   57
+  ],
+  "stage1_front_layer_litres": 0.8,
+  "stage2_litres": 1.39
+ },
+ "checks_mm3": {
+  "pod_vs_sleeve": 0,
+  "pod_vs_plate": 0,
+  "pod_vs_back": 0,
+  "pod_vs_plunger": 0,
+  "pod_vs_pins": 0,
+  "plate_vs_sleeve": 0,
+  "plate_outside_the_bore_within_sleeve_height": 0,
+  "pins_vs_plate": 0,
+  "pins_vs_sleeve": 0,
+  "pins_vs_plunger": 0,
+  "pin_tip_gap_to_plunger_mm": 0.0,
+  "plunger_vs_sleeve": 0,
+  "plunger_vs_plate": 0,
+  "back_vs_sleeve": 0,
+  "press_block_vs_sleeve": 0,
+  "press_block_vs_pins": 0,
+  "rod_vs_pod": 0,
+  "rod_vs_plunger": 0,
+  "rod_vs_sleeve": 0,
+  "cones_vs_hex_recess": 0,
+  "cones_vs_each_other": 0,
+  "bolt_tails_vs_sleeve": 0,
+  "bolt_tails_vs_plunger": 0,
+  "lowest_pin_head_Zm": -42.9,
+  "feet_Zm": -58.0,
+  "strike_dip_mm": 16.7,
+  "bolts": 10,
+  "pins_vs_bolt_heads": 0,
+  "pins_vs_each_other": 0,
+  "feet_vs_pin_paths": 0,
+  "bottom_housings_cut_by_pin_paths": 0,
+  "bottom_bolt_heads_vs_feet_or_pin_paths": 125.1,
+  "top_bolt_tails_min_gap_to_plunger_mm": 15.2
+ },
+ "resin_ml_total": 3962
+}

@@ -1,0 +1,359 @@
+<title>Gardna first 30 posts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Fraunces:opsz,wght,SOFT@9..144,600..900,0..100&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VOICE work, warm: a content bible the maker posts from every Monday, Wednesday and Friday
+   IDEA a run sheet: thirty numbered posts in order, each with everything needed to make it
+   PICTURE the run itself: a strip of thirty numbered tiles coloured by format across three phases, which filters the list
+   COLOUR brand pine, sun, tomato, leaf on paper; format colours: reel sun, carousel leaf, photo cork, graphic tomato
+   TYPE Fraunces soft heavy for headings, Figtree for text, Instrument Serif italic for on-screen lines
+   LAYOUT title and the message in one line; the run strip; messaging rules beside the call-to-action ladder; then the thirty cards */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#0f1a15);--ink:light-dark(#1d1812,#efe7da);--soft:light-dark(#5d5345,#b4ab9c);--line:light-dark(#e2d6c2,#24352d);--card:light-dark(#fffaf1,#16241d);
+--pine:#12392b;--fern:#2f8f4e;--leaf:#7cc46a;--sun:#f6b530;--tomato:#ee5a2c;--paper:#f5ebda;--cork:#c99561}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)} h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:8px} h3{font-size:22px}
+p{margin:0 0 8px} .soft{color:var(--soft)} .lead{font-size:18px;color:var(--soft);max-width:70ch;margin-top:10px}
+.run{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px;margin-top:18px}
+.run button{aspect-ratio:3/4;border:0;border-radius:8px;font:800 13px Figtree,sans-serif;color:#12392b;cursor:pointer;display:grid;place-items:center;padding:0}
+.run button.dim{opacity:.25}
+.run button:focus-visible,.chips button:focus-visible,.copy:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.phases{display:grid;gap:4px;margin-top:6px;font-size:13px;font-weight:700;color:var(--soft)}
+.phases span{border-top:3px solid var(--line);padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips button{height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Figtree,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--paper)}
+.k{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card ul{margin:6px 0 0;padding-left:18px;display:grid;gap:5px}
+.ladder{display:grid;gap:6px;margin-top:8px}
+.ladder div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:15px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--leaf) 16%,transparent)}
+.ladder b{color:var(--ink)}
+.posts{display:grid;gap:14px;margin-top:14px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}
+.post[hidden]{display:none}
+.ph{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.num{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:800 20px Fraunces,serif;font-variation-settings:"SOFT" 100;color:#12392b;flex:none}
+.ph h3{flex:1 1 220px}
+.pill{font:800 12px Figtree,sans-serif;border-radius:999px;padding:3px 9px;background:var(--line);color:var(--ink);white-space:nowrap}
+.date{font-weight:800;color:var(--tomato);white-space:nowrap}
+.done{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft);cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--fern)}
+.lab{font:800 13px Figtree,sans-serif;color:var(--soft);margin:12px 0 4px}
+.lab:first-child{margin-top:0}
+.why{font-size:15px;color:var(--soft);margin:0}
+.assets{margin:0;padding-left:18px;font-size:15px;display:grid;gap:3px}
+.beats{display:grid;gap:6px}
+.beat{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;font-size:14.5px}
+.beat .t{font-weight:800;color:var(--fern);white-space:nowrap}
+.beat .ost{display:block;font:italic 19px/1.2 "Instrument Serif",serif;color:var(--ink);margin-top:2px}
+ol.slides{margin:0;padding-left:20px;font-size:15px;display:grid;gap:4px}
+.cap{white-space:pre-wrap;font:15px/1.55 Figtree,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.copy{height:38px;border:0;border-radius:999px;background:var(--sun);color:#12392b;font:800 14px Figtree,sans-serif;padding:0 16px;cursor:pointer}
+.status{font-size:14px;color:var(--soft)}
+.note{font-size:14px;background:color-mix(in srgb,var(--sun) 22%,transparent);border-radius:12px;padding:8px 12px;margin-top:10px}
+.story{font-size:15px;margin:0}
+@media(max-width:900px){.two,.post{grid-template-columns:minmax(0,1fr)}.run{grid-template-columns:repeat(15,minmax(0,1fr))}.phases{display:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>The first 30 posts, 14 December to 27 February</h1>
+  <p class="lead">Three a week, Monday, Wednesday and Friday, in three acts: hello, grow with us, then Batch 01. Every post has its date, format, template, the shots it needs, a script or slide-by-slide copy, and a caption ready to paste. One message runs through all of them: <b>a little garden on any wall, pressed by hand, and you only ever water the top one.</b></p>
+  <div class="run" id="run" aria-label="The 30 posts, tap one to jump to it"></div>
+  <div class="phases" id="phases" style="grid-template-columns:10fr 9fr 11fr"><span>Hello · 1–10</span><span>Grow with us · 11–19</span><span>Batch 01 · 20–30</span></div>
+  <div class="chips" id="chips" role="group" aria-label="Show"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div class="card">
+    <h2>How we say it</h2>
+    <ul>
+      <li><b>Lead with the plant or the feeling,</b> then explain the pod. "Basil, a step from the chopping board."</li>
+      <li><b>Five things to repeat until they stick:</b> a little garden on any wall · water the top one · pressed by hand in England · bark, sap and oak (no plastic) · start with three, grow it later.</li>
+      <li><b>First line is the hook.</b> It shows above "more", so make it the whole idea in under ten words.</li>
+      <li><b>One idea per post,</b> one ask at the end.</li>
+      <li><b>Real numbers and dates,</b> never invented scarcity. If there are 40 kits, say 40; if you change it, change every post.</li>
+      <li><b>On screen:</b> six words or fewer per line, in the middle of the frame, and captions burned in for silent viewers.</li>
+      <li><b>Hashtags:</b> four or five, always #gardna, plus the post's topic. No more.</li>
+      <li><b>Avoid:</b> "biophilic", "premium", "solution", "game-changer", and calling it a "patch" as a name.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>What we ask for</h2>
+    <p class="soft">The ask climbs as launch gets closer.</p>
+    <div class="ladder">
+      <div><b>Weeks 1–3</b><span>Follow along, comment, answer a question.</span></div>
+      <div><b>From post 10</b><span>Join the waitlist: link in bio.</span></div>
+      <div><b>From post 20</b><span>The date: 48 hours first for the waitlist.</span></div>
+      <div><b>Posts 29–30</b><span>Order now; kits left.</span></div>
+      <div><b>Every post</b><span>Reply to every comment within a day. Early replies teach the app to show you to more people.</span></div>
+    </div>
+    <p class="soft" style="margin-top:10px">Reels also go to TikTok and YouTube Shorts the same day; photos and carousel covers become Pinterest pins linking to gardna.co. Shot numbers refer to the shot list in the launch plan.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>The posts</h2>
+  <div class="posts" id="posts"></div>
+  <p class="soft" style="margin-top:12px">Square brackets, like [40], are numbers to fill in or confirm before posting. Ticks are saved in this browser only.</p>
+</div></section>
+
+<script>
+// The first 30 posts. Each: n, date, phase (1 Hello, 2 Grow with us, 3 Batch 01), fmt, template, title, why, assets, script (reels: [time, picture, on-screen text]) or slides (carousels), caption, stories, extra
+window.POSTS = [
+{n: 1, date: 'Mon 14 Dec', phase: 1, fmt: 'Reel', tpl: 'Reel cover + Photo post', title: 'Hello, little garden',
+ why: 'The first impression: what it is, in twelve seconds, with the planted Trio as the star.',
+ assets: ['14 planted Trio, portrait', '13 watering the top pod', '15 basil leaf against cork', 'Cover: Reel cover, "Hello, little garden"'],
+ script: [['0–2s', 'Macro of a basil leaf against cork, slowly pull back', 'I made a garden that hangs on the wall'], ['2–6s', 'Slow pan across the planted Trio', 'Three cork pods. No plastic.'], ['6–10s', 'A hand waters the top pod; cut to water appearing in the pod below', 'Water the top one. The rest drink from it.'], ['10–12s', 'Wide of the Trio by the window', 'Batch 01 · join the waitlist']],
+ audio: 'Room sound and a soft acoustic track. Keep the water sound.',
+ caption: 'Hello, little garden.\n\nThis is the first Gardna wall: three cork pods, pressed by hand in our workshop in England, planted with basil, thyme and strawberries.\n\nEach pod holds its own water and passes the extra down to the one below, so you only ever water the top.\n\nBatch 01 is a small, numbered batch, opening in February. The waitlist is open now: link in bio.\n\n#gardna #wallgarden #herbgarden #smallspacegardening #madeinengland',
+ stories: 'Repost the reel. Then a question sticker: "What would you grow on your wall?"'},
+{n: 2, date: 'Wed 16 Dec', phase: 1, fmt: 'Carousel', tpl: 'Carousel cover, slide, last slide', title: 'What is a Gardna pod?',
+ why: 'Explains the product properly for anyone who saved the first reel. Carousels get saved and shared.',
+ assets: ['5 fresh pod on the bench, cork macro', '10 pod sliding onto the arms', '13 water in the pods', '14 planted Trio', 'Site cut-away of the water tank (screenshot from the 3D viewer, x-ray on)'],
+ slides: ['Cover: What is a Gardna pod? (swipe to see inside)', '1. A planter made of cork. Cork granules bound with natural latex, pressed by hand into a hexagon. About 600 g, light enough for any wall.', '2. It holds its own water. A tank inside keeps the roots damp between waterings.', '3. It shares. When the tank is full, the extra overflows to the pod below. Water the top one; the rest follow.', '4. Three plant pockets per pod. Herbs, strawberries, ferns, trailing plants.', '5. Oak corner nodes hold the pods to the wall, and an oak cap clicks on with a magnet.', 'Last: Start with three. Add more as it grows. Batch 01 opens in February: join the waitlist.'],
+ caption: 'Everything you wanted to know about a Gardna pod, in six slides.\n\nShort version: it\'s a cork planter that holds its own water and passes the spare down to the one below. Pressed by hand, no plastic, and it joins up with its neighbours into a little garden on any wall.\n\nQuestions? Ask below and we\'ll answer every one.\n\n#gardna #wallplanter #corkdesign #indoorgarden #sustainabledesign',
+ stories: 'Share the carousel with a poll: "Would you hang one in the kitchen or the hallway?"'},
+{n: 3, date: 'Fri 18 Dec', phase: 1, fmt: 'Reel', tpl: 'Reel cover', title: 'Pressed by hand',
+ why: 'The making is the content that travels furthest, and it proves the "by hand" claim.',
+ assets: ['1 mixing cork and latex', '2 packing the mould', '3 bolting the back on', '4 the reveal next morning, slow-mo', 'Cover: Reel cover, "Pressed by hand"'],
+ script: [['0–3s', 'Overhead: cork granules poured into the bowl, latex drizzled in', 'How a Gardna pod is made'], ['3–7s', 'Hands mixing, then packing the mould side-on', 'Cork and natural latex. That\'s it.'], ['7–10s', 'Bolting the back on: spanner, sound up', 'Pressed tight overnight'], ['10–16s', 'Next morning: the plate pushes the pod out of the sleeve, slow-mo', '(no text: let the reveal breathe)'], ['16–18s', 'The pod turned in the hand', 'One pod, one day']],
+ audio: 'Workshop sound only: the pour, the spanner, the pop of the reveal.',
+ caption: 'One pod, one day.\n\nCork granules and natural latex, mixed by hand, packed into the mould and pressed tight overnight. In the morning it slides out ready to dry.\n\nEvery pod in Batch 01 will be made like this, in our workshop in England.\n\n#gardna #handmade #makersgonnamake #corkdesign #madeinengland',
+ stories: 'Behind the scenes: the mould, the bag of cork, the mess. A slider sticker: "How satisfying was that reveal?"'},
+{n: 4, date: 'Mon 21 Dec', phase: 1, fmt: 'Reel', tpl: 'Reel cover', title: 'Water the top one',
+ why: 'The single most important idea, shown not told. Plan for this to be the most-shared video.',
+ assets: ['13 watering the top pod, with the pods below in shot (film from the side, low light behind the water)', 'Cover: Reel cover, "Water the top one"'],
+ script: [['0–2s', 'Watering can tilts over the top pod', 'Water the top one…'], ['2–8s', 'Hold the shot: water fills, then appears in the pod below, then the next', '…and watch'], ['8–11s', 'Close-up of soil darkening in the bottom pod', 'Each pod passes its spare water down'], ['11–13s', 'Wide of the Trio', 'Water the top one. The rest look after themselves.']],
+ audio: 'Just water. Turn the sound up.',
+ caption: 'Water the top one. The rest look after themselves.\n\nEvery Gardna pod has a small tank inside. When it\'s full, the extra spills into the pod below, and the next, all the way down.\n\nOnce or twice a week is usually enough, depending on the plants and the light.\n\n#gardna #wallgarden #plantcare #satisfying #indoorplants',
+ stories: 'A quiz sticker: "How many pods do you water?" Answer: one.'},
+{n: 5, date: 'Wed 23 Dec', phase: 1, fmt: 'Photo', tpl: 'Big line', title: 'Bark, sap and oak',
+ why: 'The materials story in one calm post before Christmas.',
+ assets: ['5 cork macro', '15 oak caps detail', 'Big line template on cork: "Bark, sap and oak. That\'s it."'],
+ slides: ['Single image: Big line on cork ground, "Bark, sap and oak. That\'s it." Optional second slide: the cork macro photo.'],
+ caption: 'Bark, sap and oak. That\'s it.\n\nCork is stripped from cork oaks by hand every nine years; the tree isn\'t cut down and the bark grows back. Natural latex, the sap of rubber trees, binds it into a pod. The corner nodes are solid oak.\n\nNo plastic anywhere, down to the paper tape on the box.\n\nHappy Christmas from the workshop.\n\n#gardna #naturalmaterials #cork #plasticfree #sustainabledesign',
+ stories: 'A short "workshop closed till the 28th" story with the tile.'},
+{n: 6, date: 'Mon 28 Dec', phase: 1, fmt: 'Reel', tpl: 'Reel cover', title: 'Click',
+ why: 'A tiny, satisfying sound clip that shows how the pods come off and on.',
+ assets: ['7 the cap meeting the screw head, sound on, very close', '10 a pod sliding onto the arms', 'Cover: Reel cover, "Click"'],
+ script: [['0–2s', 'Extreme close-up: oak cap approaches the node', '(no text)'], ['2–3s', 'Click', 'click.'], ['3–6s', 'Pull it off again; slide a pod out and back in', 'Tool-free. A magnet holds the cap.'], ['6–8s', 'Click again, wide', 'Swap a plant in seconds']],
+ audio: 'The click, nothing else. Loop-friendly: end where it starts.',
+ caption: 'click.\n\nEach pod sits between oak corner nodes. The oak cap clicks onto the screw head with a magnet, so you can lift a pod out to replant it without a single tool.\n\n#gardna #asmr #satisfying #oak #design',
+ stories: 'Repost with a slider sticker on the sound.'},
+{n: 7, date: 'Wed 30 Dec', phase: 1, fmt: 'Carousel', tpl: 'Carousel cover, slide, last slide', title: 'Trio, Five or Ten',
+ why: 'Introduces the kits and guide prices so the waitlist knows what it\'s waiting for.',
+ assets: ['Kit diagrams from the site (screenshots of the kit picker)', '16 the Trio in a real room', 'Mock-ups from "See it on your wall" for the Five and Ten'],
+ slides: ['Cover: Start small. Grow it later.', 'Trio: 3 pods, 7 oak nodes, about 39 × 39 cm. Guide price £105.', 'Five: 5 pods, 12 oak nodes, about 57 × 39 cm. Free UK delivery. Guide price £165.', 'Ten: 10 pods, 20 oak nodes, about 74 × 59 cm. Free UK delivery. Guide price £310.', 'Every kit: card wall template, screws and plugs, plastic-free box.', 'Last: Add pods later; they join the patch you have. Join the waitlist.'],
+ caption: 'Start small. Grow it later.\n\nGardna pods come in kits of three, five and ten. Each comes with oak corner nodes, screws, plugs and a card template, so marking the wall takes a minute.\n\nGuide prices: Trio £105, Five £165, Ten £310. Final prices are set when Batch 01 opens.\n\nWhich would you start with?\n\n#gardna #wallgarden #homedecor #smallspaces #renterfriendly',
+ stories: 'Poll: Trio, Five or Ten?'},
+{n: 8, date: 'Mon 4 Jan', phase: 1, fmt: 'Reel', tpl: 'Reel cover', title: 'Why I make them',
+ why: 'People buy from people. New year is the moment for a short, honest founder story.',
+ assets: ['19 you, 30 seconds, in the workshop, talking to camera', 'B-roll: shots 1–4 and 14', 'Cover: Reel cover with your photo, "Why I make them"'],
+ script: [['0–4s', 'You at the bench, to camera', '"I wanted fresh herbs and I didn\'t have a garden."'], ['4–12s', 'B-roll of the mould and cork', '"So I started pressing planters out of cork, by hand."'], ['12–22s', 'Back to you', '"Each one holds its own water, so a whole wall needs one watering can."'], ['22–30s', 'The planted Trio, then you holding a pod', '"Batch 01 is coming in February. I\'d love you to grow with us."']],
+ audio: 'Your voice. Add captions on screen for people watching muted.',
+ caption: 'Why I make them.\n\nI wanted fresh herbs and a bit of green, and I didn\'t have a garden. So I started pressing planters out of cork, by hand, that could join up into a garden on any wall.\n\nThis year the first batch goes out. I\'d love you to grow with us.\n\n#gardna #smallbusiness #founderstory #madeinengland #growyourown',
+ stories: 'A "nice to meet you" sticker set: who you are, where the workshop is, your favourite plant.'},
+{n: 9, date: 'Wed 6 Jan', phase: 1, fmt: 'Photo', tpl: 'Photo post', title: 'Kitchen herbs',
+ why: 'A calm, aspirational photo: the product in the room people will picture it in.',
+ assets: ['16 the Trio in a kitchen, landscape and 4:5', 'Photo post template, card: "Basil, a step from the chopping board."'],
+ slides: ['Single image: the kitchen photo with the paper card, "Basil, a step from the chopping board."'],
+ caption: 'Basil, a step from the chopping board.\n\nA Trio takes about 39 × 39 cm of wall: room for three herbs, or nine little plants if you fill every pocket.\n\n#gardna #kitchengarden #herbs #kitcheninspo #smallkitchen',
+ stories: 'Question sticker: "What herb do you buy most?"'},
+{n: 10, date: 'Fri 8 Jan', phase: 1, fmt: 'Graphic', tpl: 'Batch announcement', title: 'Batch 01: the announcement',
+ why: 'Turns interest into sign-ups: a real batch, a real date, a reason to join now.',
+ assets: ['Batch announcement template (set kits to the final number)'],
+ slides: ['Single image: Batch 01 · [40] kits, each one numbered · Waitlist first Thu 25 Feb · Everyone Sat 27 Feb · Ships 20 March.'],
+ caption: 'Batch 01: [40] kits, each one numbered.\n\nWe\'re pressing the first batch by hand, so there are only [40]. The waitlist gets 48 hours first, from Thursday 25 February, then it opens to everyone on Saturday 27th. They ship on the first day of spring.\n\nJoin the waitlist: link in bio.\n\n#gardna #smallbatch #handmade #madeinengland #wallgarden',
+ stories: 'Countdown sticker set to Thu 25 Feb, 8am. Pin to highlights: "Batch 01".',
+ extra: 'Change [40] to 25 if you decide on a smaller batch.'},
+{n: 11, date: 'Mon 11 Jan', phase: 2, fmt: 'Carousel', tpl: 'Carousel cover, slide, last slide', title: 'How the water works',
+ why: 'Answers the most common question in detail; very saveable.',
+ assets: ['13 watering clip stills', 'Site cascade animation (screen-record the How it works section)', 'X-ray view from the 3D viewer'],
+ slides: ['Cover: How a wall drinks', '1. Fill the top pod through any plant pocket.', '2. Its tank fills first, keeping the roots damp.', '3. When it\'s full, the extra overflows to the pod below.', '4. And the next, down the column.', '5. Once or twice a week is usually enough. Stop when you see water reach the bottom pod.', 'Last: Water the top one. The rest look after themselves.'],
+ caption: 'How a Gardna wall drinks.\n\nEach pod has a small tank. Fill the top one and, when its tank is full, the extra overflows into the pod below, then the next. Stop when water reaches the bottom pod.\n\nSave this for when yours arrives.\n\n#gardna #plantcare #wallgarden #howitworks #indoorgarden',
+ stories: 'Screen-record the site animation and add a link sticker to gardna.co.'},
+{n: 12, date: 'Wed 13 Jan', phase: 2, fmt: 'Photo', tpl: 'Plant card', title: 'Plant of the week: basil',
+ why: 'Starts a repeatable series that teaches and gives people a reason to follow.',
+ assets: ['12 planting basil', '15 basil leaves detail', 'Plant card template'],
+ slides: ['Plant card: Basil · Light: sunny window · Water: top pod, twice a week · Best spot: top row · "Pinch out the tips and it grows bushier."'],
+ caption: 'Plant of the week: basil.\n\nGive it your sunniest wall and the top row, where it gets water first. Pinch out the tips and it grows bushier; pick from the top, never the big bottom leaves.\n\nWhat should we cover next?\n\n#gardna #basil #herbgarden #plantcare #growyourown',
+ stories: 'Poll: next plant of the week, mint or strawberries?'},
+{n: 13, date: 'Fri 15 Jan', phase: 2, fmt: 'Photo', tpl: 'Photo post', title: 'Four weeks in',
+ why: 'Proof it grows. Starts the growth series that ends in the timelapse.',
+ assets: ['17 same-spot photo, week 1 and week 4, side by side or as two slides'],
+ slides: ['1. Week 1 (planting day)', '2. Week 4, same spot, same light'],
+ caption: 'Four weeks in.\n\nSame wall, same light, nothing but water from the top pod. The basil has nearly doubled and the strawberries have their first flowers.\n\nWe\'re photographing it from the same spot every few days. More soon.\n\n#gardna #plantprogress #growyourown #beforeandafter #wallgarden',
+ stories: 'The week-by-week photos as a quick slideshow.',
+ extra: 'Describe what actually happened; if the strawberries haven\'t flowered, say what has.'},
+{n: 14, date: 'Mon 18 Jan', phase: 2, fmt: 'Carousel', tpl: 'Carousel cover, slide, last slide', title: 'Renting? The board',
+ why: 'Removes the biggest objection for a big part of the audience.',
+ assets: ['8–11 fitting shots, done on the birch-ply board', 'The board on a cleat, from the side'],
+ slides: ['Cover: Renting? Hang it on a board.', '1. We fix the pods to a birch-ply board.', '2. It hangs on one wooden cleat.', '3. Two or three small screws, easy to fill when you move.', '4. Take it with you. It\'s your garden.', 'Last: Choose the patch board option when Batch 01 opens.'],
+ caption: 'Renting? Hang it on a board.\n\nWe fix the pods to a birch-ply board that hangs on one wooden cleat, with two or three small screws you can fill in minutes when you move out. Then it comes with you.\n\nTag a friend who rents.\n\n#gardna #renterfriendly #rentalhacks #smallspaces #wallgarden',
+ stories: 'Question: "Renting or owning?" (helps decide how many boards to make).'},
+{n: 15, date: 'Wed 20 Jan', phase: 2, fmt: 'Reel', tpl: 'Reel cover', title: 'One mould becomes seven',
+ why: 'Build-in-public progress that also explains why batches are small.',
+ assets: ['20 each new mould coming off the printer, stacked up', 'A wide of all the moulds lined up', 'Cover: Reel cover, "One becomes seven"'],
+ script: [['0–3s', 'One mould on the bench', 'December: one mould'], ['3–9s', 'Fast cuts: prints coming off, bolts, a stack growing', '(counter on screen: 2, 3, 4… 7)'], ['9–12s', 'Wide: seven moulds lined up', 'January: seven'], ['12–15s', 'Hand presses a lid down', 'Seven pods a day for Batch 01']],
+ audio: 'A steady, building track; or the printer\'s sound sped up.',
+ caption: 'One mould became seven.\n\nEach mould makes one pod a day, which is why Batch 01 is small and numbered. Seven of them means seven pods a day once pressing starts.\n\n#gardna #buildinpublic #smallbusiness #3dprinting #handmade',
+ stories: 'A peek at the resin printer and a "guess how long each mould takes" quiz.',
+ extra: 'Change the number to however many moulds you actually have.'},
+{n: 16, date: 'Fri 22 Jan', phase: 2, fmt: 'Carousel', tpl: 'Story question (as feed) + Plant card', title: 'Herbs or strawberries?',
+ why: 'An easy engagement post that tells you what people want to grow (and what to show more of).',
+ assets: ['14 herbs close-up', '18 strawberries close-up'],
+ slides: ['1. Herbs or strawberries? (the two photos side by side)', '2. Herbs: basil, thyme, chives, mint. Snip as you cook.', '3. Strawberries: trailing, flowering, fruiting by summer.', 'Last: Tell us in the comments.'],
+ caption: 'Herbs or strawberries? You can only pick one for your first pod.\n\nTell us in the comments. We\'re planning the planting guides that come in every box, so your answer genuinely helps.\n\n#gardna #herbgarden #strawberries #growyourown #wallgarden',
+ stories: 'The Story question template with a poll sticker.'},
+{n: 17, date: 'Mon 25 Jan', phase: 2, fmt: 'Reel', tpl: 'Reel cover', title: 'Fitting in a minute',
+ why: 'Shows the install is easy; reduces "is this hard?" doubts before launch.',
+ assets: ['8 template and pencil', '9 screwing a body on', '10 pods sliding on', '7 the click', 'A timer on screen'],
+ script: [['0–5s', 'Template held to the wall, pencil through the holes', 'Hold the card template, mark the dots'], ['5–15s', 'Drill, plug, screw the oak bodies on (sped up)', 'Screw on the oak nodes'], ['15–22s', 'Slide the pods in', 'Slide the pods in'], ['22–26s', 'Caps click on; start the planting', 'Click on the caps. Plant.'], ['26–28s', 'Wide, timer stops', 'About an hour, start to finish']],
+ audio: 'Upbeat, light. Keep one real click.',
+ caption: 'From box to wall in about an hour.\n\nThe card template in the box shows exactly where to drill, so there\'s no measuring. Screw on the oak nodes, slide the pods in, click on the caps, plant.\n\n#gardna #diy #homeprojects #wallgarden #easyinstall',
+ stories: 'Step-by-step stories saved to the "How it works" highlight.',
+ extra: 'Time your real install and use that number.'},
+{n: 18, date: 'Wed 27 Jan', phase: 2, fmt: 'Photo', tpl: 'Plant card', title: 'Plant of the week: strawberries',
+ why: 'The series continues; strawberries are the most visual plant you have.',
+ assets: ['18 strawberries flowering or fruiting', 'Plant card template'],
+ slides: ['Plant card: Strawberries · Light: sunny wall · Water: top pod, twice a week · Best spot: bottom row, so the fruit hangs down · "Trailing types fruit all summer."'],
+ caption: 'Plant of the week: strawberries.\n\nPut them in the bottom row so the fruit hangs down over the edge. Everbearing varieties fruit on and off all summer on a sunny wall.\n\n#gardna #strawberries #growyourown #ediblegarden #balconygarden',
+ stories: 'Close-ups of the first flowers.'},
+{n: 19, date: 'Fri 29 Jan', phase: 2, fmt: 'Carousel', tpl: 'Carousel cover, slide, last slide', title: 'Why cork?',
+ why: 'Deepens the materials story for people who care about sustainability.',
+ assets: ['5 cork macro', 'A bag of cork granules', 'An oak cap in the hand', 'Kraft box and paper tape'],
+ slides: ['Cover: Why cork?', '1. It\'s bark. Stripped from cork oaks every nine years without cutting the tree down.', '2. It\'s light. A pod weighs about 600 g dry.', '3. It drains and breathes, so roots don\'t sit in a puddle.', '4. Natural latex binds it. No glues, no plastics.', '5. The nodes are solid oak; the box is paper.', 'Last: Bark, sap and oak. That\'s it.'],
+ caption: 'Why cork?\n\nIt\'s bark that grows back. It\'s light enough for any wall. It breathes. And with natural latex and oak, it means a Gardna wall has no plastic in it at all.\n\n#gardna #cork #plasticfree #sustainablehome #naturalmaterials',
+ stories: 'A quiz: "How often is cork harvested?" 3, 9 or 20 years.'},
+{n: 20, date: 'Mon 1 Feb', phase: 3, fmt: 'Graphic', tpl: 'Batch announcement', title: 'The date',
+ why: 'Locks the date in everyone\'s head and starts the launch phase.',
+ assets: ['Batch announcement template'],
+ slides: ['1. Batch 01 · [40] kits · Thu 25 Feb waitlist · Sat 27 Feb everyone · ships 20 March', '2. How it works: join the waitlist, get an email on Thursday 25th at 8am, 48 hours to order before anyone else.'],
+ caption: 'Batch 01 opens Thursday 25 February.\n\n[40] numbered kits. The waitlist gets 48 hours first, from 8am on the 25th. Everyone else from Saturday 27th. They ship on the first day of spring.\n\nIf you want one, join the waitlist now: link in bio.\n\n#gardna #smallbatch #launch #wallgarden #madeinengland',
+ stories: 'Countdown sticker. Show the waitlist count if you\'re happy to share it.'},
+{n: 21, date: 'Wed 3 Feb', phase: 3, fmt: 'Reel', tpl: 'Reel cover', title: 'Seven weeks of growth',
+ why: 'The payoff of the growth series: very shareable proof it works.',
+ assets: ['17 every same-spot photo since planting, in order', 'Cover: Reel cover, "Seven weeks"'],
+ script: [['0–1s', 'Planting day', 'Day 1'], ['1–9s', 'Every photo, 0.3 s each', '(day counter on screen)'], ['9–12s', 'Today, held', 'Day 50. Water: the top pod, twice a week.']],
+ audio: 'A warm, rising track.',
+ caption: 'Seven weeks on one wall.\n\nPlanted in December, watered from the top pod, and photographed from the same spot every few days.\n\nBatch 01 opens on the 25th. Link in bio.\n\n#gardna #timelapse #plantgrowth #wallgarden #growyourown',
+ stories: 'Before and after slider.'},
+{n: 22, date: 'Fri 5 Feb', phase: 3, fmt: 'Carousel', tpl: 'Carousel cover, slide, last slide', title: 'What\'s in the box',
+ why: 'Makes the purchase feel real and joyful; previews the unboxing.',
+ assets: ['Packaging prototype: closed box with tape and sticker', 'Lid open with "Hello, little garden"', 'Pods in their layout', 'The template board', 'Welcome card and seed packet'],
+ slides: ['Cover: What\'s in the box', '1. Plain kraft, tomato tape, a petal seal, your batch number stamped by hand.', '2. Inside the lid: hello, and the three steps.', '3. Your pods, laid out exactly as they\'ll hang.', '4. Under them: the board is your template.', '5. Oak nodes, screws and plugs, a guide, and basil seeds to start you off.', 'Last: Batch 01 opens 25 Feb.'],
+ caption: 'What\'s in the box.\n\nYour pods arrive laid out exactly as they\'ll hang on the wall, and the card underneath is your drilling template. Plus oak nodes, screws and plugs, a fold-out guide, and a packet of basil seeds so something\'s growing on day one.\n\nEverything in it is paper, cork or oak.\n\n#gardna #unboxing #packagingdesign #plasticfree #smallbusiness',
+ stories: 'A slow unboxing in stories, one step per frame.',
+ extra: 'Only post once you have a real prototype box; until then, use the packaging page drawings.'},
+{n: 23, date: 'Mon 8 Feb', phase: 3, fmt: 'Photo', tpl: 'Photo post', title: 'Bigger walls',
+ why: 'Opens the second door: offices, cafés and schools asking about installations.',
+ assets: ['A larger wall or the Ten on a big wall (or a clear mock-up, labelled)', 'Photo post template, card: "Got a whole wall in mind?"'],
+ slides: ['Single image: a big wall with the card "Got a whole wall in mind?"'],
+ caption: 'Got a whole wall in mind?\n\nWe make larger living walls to order for offices, cafés, shops, schools and community spaces, drawn to your wall and made in one batch. We can install it or send it with a full-size template.\n\nTell us about your space at gardna.co.\n\n#gardna #livingwall #officedesign #biophilicdesign #cafedesign',
+ stories: 'Link sticker to gardna.co/#installations.'},
+{n: 24, date: 'Wed 10 Feb', phase: 3, fmt: 'Carousel', tpl: 'Carousel cover, slide, last slide', title: 'Your questions, answered',
+ why: 'Clears the last doubts before people buy.',
+ assets: ['Questions collected from comments and stories', 'Supporting photos for each answer'],
+ slides: ['Cover: Your questions, answered', 'How often do I water? Once or twice a week, top pod only.', 'What grows well? Herbs, strawberries, ferns, ivy and pothos, small succulents.', 'How heavy is it? About 600 g a pod dry; a watered Five is 6 to 8 kg.', 'I rent. Can I still have one? Yes: choose the board.', 'Do you ship abroad? UK first. Tell us your country on the waitlist.', 'Last: More questions? Ask below.'],
+ caption: 'Your questions, answered.\n\nThe six we get most, in one place. Anything we missed, ask below and we\'ll reply to every one.\n\n#gardna #faq #wallgarden #plantcare #smallspaces',
+ stories: 'Answer a few more questions with the question sticker.'},
+{n: 25, date: 'Fri 12 Feb', phase: 3, fmt: 'Reel', tpl: 'Reel cover', title: 'Getting ready',
+ why: 'Momentum: the workshop gearing up, cork arriving, moulds ready.',
+ assets: ['Cork delivery, sacks opened', 'Moulds lined up and waxed', 'Boxes flat-packed in a stack', 'Cover: Reel cover, "Getting ready"'],
+ script: [['0–3s', 'Sacks of cork arriving', 'Two weeks to Batch 01'], ['3–8s', 'Waxing moulds, lining them up', 'Moulds ready'], ['8–12s', 'A stack of flat boxes, the stamp', 'Boxes ready'], ['12–14s', 'You, thumbs up or a nod to camera', 'Waitlist opens Thursday 25th']],
+ audio: 'Upbeat workshop sounds.',
+ caption: 'Two weeks to go.\n\nCork in, moulds waxed, boxes stacked. Batch 01 opens to the waitlist on Thursday 25 February at 8am.\n\n#gardna #buildinpublic #launch #smallbatch #madeinengland',
+ stories: 'Countdown sticker reshare and "10 days" frame next week.'},
+{n: 26, date: 'Mon 15 Feb', phase: 3, fmt: 'Photo', tpl: 'Photo post', title: 'Numbered',
+ why: 'The batch number is the emotional hook: "yours will be one of these".',
+ assets: ['The stamp and an ink pad', 'A row of boxes stamped No. 001, 002, 003…', 'Photo post template, card: "No. 001 to [040]"'],
+ slides: ['1. Close-up: stamping "Batch 01 · No. 001"', '2. A row of numbered boxes'],
+ caption: 'No. 001 to [040].\n\nEvery kit in Batch 01 gets its number stamped by hand, and the welcome card inside says which one is yours.\n\nTen days to go.\n\n#gardna #numbered #smallbatch #handmade #limitededition',
+ stories: 'Ask: "Which number do you want?" (just for fun; you can\'t promise numbers).'},
+{n: 27, date: 'Wed 17 Feb', phase: 3, fmt: 'Photo', tpl: 'Plant card', title: 'Plant of the week: ferns',
+ why: 'Answers the "my wall is shady" question with a plant that loves it.',
+ assets: ['A fern planted in a pod', 'Plant card template'],
+ slides: ['Plant card: Ferns · Light: bright shade · Water: top pod, keep it damp · Best spot: any row · "For the wall that never sees the sun."'],
+ caption: 'Plant of the week: ferns.\n\nGot a wall that never sees the sun? Ferns love bright shade and steady moisture, which is exactly what a Gardna pod gives them.\n\n#gardna #ferns #shadeplants #indoorplants #wallgarden',
+ stories: 'Poll: "Sunny wall or shady wall?"'},
+{n: 28, date: 'Fri 19 Feb', phase: 3, fmt: 'Carousel', tpl: 'Carousel cover, slide, last slide', title: 'A wall for every room',
+ why: 'Helps people picture where theirs would go, right before they decide.',
+ assets: ['The Trio photographed in 3 or 4 places: kitchen, hallway, balcony, by a desk', '"See it on your wall" mock-ups if needed, labelled'],
+ slides: ['Cover: Where would yours go?', 'Kitchen: herbs a step from the hob.', 'Hallway: something green on the way out.', 'Balcony: strawberries in the sun.', 'Desk: ferns instead of plaster.', 'Last: Try it on your own wall at gardna.co: upload a photo and place a kit.'],
+ caption: 'Where would yours go?\n\nKitchen, hallway, balcony, behind the desk. Upload a photo of your own wall on gardna.co and see a Trio, Five or Ten on it.\n\nBatch 01 opens to the waitlist in six days.\n\n#gardna #homeinspo #wallgarden #interiordesign #smallspaces',
+ stories: 'Show someone using "See it on your wall" on their phone.'},
+{n: 29, date: 'Thu 25 Feb', phase: 3, fmt: 'Reel', tpl: 'Reel cover + Story kits left', title: 'Batch 01 is open',
+ why: 'Launch day for the waitlist: excitement and a clear instruction.',
+ assets: ['A quick montage: pressing, watering, the click, the numbered boxes', 'Cover: Reel cover, "Batch 01 is open"', 'Story: Kits left template, updated through the day'],
+ script: [['0–2s', 'The reveal from post 3', 'Batch 01'], ['2–7s', 'Fast montage: water, click, planting, the stamp', '[40] numbered kits'], ['7–10s', 'The planted Trio', 'Open now for the waitlist'], ['10–12s', 'End card', 'Check your email · 48 hours first']],
+ audio: 'The most upbeat track of the whole run.',
+ caption: 'Batch 01 is open.\n\nIf you\'re on the waitlist, check your email: you have 48 hours to order before anyone else. Everyone else, it opens Saturday at 8am.\n\nThank you for growing with us from the very first pod.\n\n#gardna #launchday #smallbatch #wallgarden #madeinengland',
+ stories: 'Kits left every few hours. Reshare every buyer who tags you. Answer every message.'},
+{n: 30, date: 'Sat 27 Feb', phase: 3, fmt: 'Reel', tpl: 'Reel cover', title: 'Open to everyone (with Italy)',
+ why: 'The biggest reach moment: a collab post with your friends in Italy, the same morning it opens to all.',
+ assets: ['Their video of their Gardna wall at home (they film; you send a shot list)', 'Your end card: Reel cover "Now open to everyone"', 'Their tagged link: gardna.co/?utm_source=instagram&utm_campaign=italy'],
+ script: [['0–3s', 'Their wall, their voice', '(their words)'], ['3–10s', 'Them watering the top pod, picking basil', 'Water the top one'], ['10–14s', 'Close-up of the batch number on their box', 'Batch 01 · No. [xx]'], ['14–16s', 'End card', 'Open to everyone now · UK delivery']],
+ audio: 'Their choice; keep it warm.',
+ caption: 'Batch 01 is now open to everyone. 🌿\n\nOur friends in Italy put up their Gardna wall this week, and we couldn\'t have asked for a better first home for one.\n\n[x] kits left. Link in bio. UK delivery first: if you\'re in Italy, join the waitlist and we\'ll let you know as soon as we ship there.\n\n—\n\nBatch 01 è aperto a tutti. 🌿\n\nI nostri amici in Italia hanno appena montato il loro muro Gardna, e non potevamo chiedere una casa migliore per uno dei primi.\n\nPer ora spediamo solo nel Regno Unito: se sei in Italia, iscriviti alla lista d\'attesa e ti avviseremo appena arriviamo anche lì.\n\n#gardna #wallgarden #giardinoverticale #madeinengland #smallbatch',
+ stories: 'Reshare their post, then kits left. If it sells out: switch the site to "sold out" and post the thank-you.',
+ extra: 'Agree the date and the shot list with them by mid-February. Make it a collab post so it appears on both profiles.'}
+];
+
+{
+const P = window.POSTS;
+const FC = {Reel: '#f6b530', Carousel: '#7cc46a', Photo: '#c99561', Graphic: '#ee5a2c'};
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let done = {}; try { done = JSON.parse(localStorage.getItem('gardna-posts-done') || '{}'); } catch (e) {}
+let filter = 'all';
+const runEl = document.getElementById('run');
+runEl.innerHTML = P.map(p => `<button type="button" data-go="${p.n}" style="background:${FC[p.fmt]}" title="${esc(p.n + '. ' + p.title + ', ' + p.date)}">${p.n}</button>`).join('');
+const chips = [['all', 'All 30'], ['Reel', 'Reels'], ['Carousel', 'Carousels'], ['Photo', 'Photos'], ['Graphic', 'Graphics'], ['todo', 'Not posted yet']];
+const chipEl = document.getElementById('chips');
+chipEl.innerHTML = chips.map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${k === 'all'}">${FC[k] ? `<i class="k" style="background:${FC[k]}"></i>` : ''}${t}</button>`).join('');
+document.getElementById('posts').innerHTML = P.map(p => {
+  const body = p.script
+    ? `<div class="lab">Script${p.audio ? '' : ''}</div><div class="beats">${p.script.map(([t, pic, ost]) => `<div class="beat"><span class="t">${esc(t)}</span><span>${esc(pic)}<span class="ost">${esc(ost)}</span></span></div>`).join('')}</div>${p.audio ? `<div class="lab">Sound</div><p class="story">${esc(p.audio)}</p>` : ''}`
+    : `<div class="lab">${p.fmt === 'Carousel' ? 'Slides' : 'Image'}</div><ol class="slides">${p.slides.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+  return `<article class="post" id="p${p.n}" data-fmt="${p.fmt}">
+    <div class="ph"><span class="num" style="background:${FC[p.fmt]}">${p.n}</span><h3>${esc(p.title)}</h3><span class="date">${esc(p.date)}</span><span class="pill">${esc(p.fmt)}</span><span class="pill">${esc(p.tpl)}</span>
+      <label class="done"><input type="checkbox" data-done="${p.n}"${done[p.n] ? ' checked' : ''}> Posted</label></div>
+    <div>
+      <div class="lab">Why this post</div><p class="why">${esc(p.why)}</p>
+      <div class="lab">Assets</div><ul class="assets">${p.assets.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+      ${body}
+    </div>
+    <div>
+      <div class="lab">Caption</div><pre class="cap" id="c${p.n}">${esc(p.caption)}</pre>
+      <div class="row"><button type="button" class="copy" data-copy="${p.n}">Copy caption</button><span class="status" role="status" id="s${p.n}"></span></div>
+      <div class="lab">Stories that day</div><p class="story">${esc(p.stories)}</p>
+      ${p.extra ? `<div class="note">${esc(p.extra)}</div>` : ''}
+    </div>
+  </article>`;
+}).join('');
+function apply() {
+  P.forEach(p => {
+    const show = filter === 'all' || (filter === 'todo' ? !done[p.n] : p.fmt === filter);
+    document.getElementById('p' + p.n).hidden = !show;
+    runEl.querySelector(`[data-go="${p.n}"]`).classList.toggle('dim', !show);
+  });
+}
+chipEl.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; chipEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); apply(); });
+runEl.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; const el = document.getElementById('p' + b.dataset.go); if (el.hidden) { filter = 'all'; chipEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === 'all'))); apply(); } el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+document.getElementById('posts').addEventListener('change', e => { const n = e.target.dataset.done; if (!n) return; done[n] = e.target.checked; try { localStorage.setItem('gardna-posts-done', JSON.stringify(done)); } catch (err) {} if (filter === 'todo') apply(); });
+document.getElementById('posts').addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return; const n = b.dataset.copy, s = document.getElementById('s' + n);
+  try { await navigator.clipboard.writeText(document.getElementById('c' + n).textContent); s.textContent = 'Copied.'; }
+  catch (err) { s.textContent = 'Copy did not work here. Select the text instead.'; }
+});
+apply();
+}
+</script>

@@ -1,0 +1,516 @@
+<title>Making the oak nodes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Fraunces:opsz,wght,SOFT@9..144,600..900,0..100&display=swap">
+<style>
+/* VOICE everyday: a workshop walkthrough for the maker, plain and friendly
+   IDEA a workshop video you can pause and scrub, step by step, from dowel to wall
+   PICTURE one large 3D stage that animates each step with the real node geometry and the real jigs
+   COLOUR brand pine, sun and tomato on paper; oak and cork for the things themselves
+   TYPE Fraunces soft heavy for headings, Figtree for text
+   LAYOUT laptop: stage left, list of steps right; phone: title, stage, controls, steps */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#12100d);--ink:light-dark(#1d1812,#f1eadf);--soft:light-dark(#5d5345,#b9ad9b);--line:light-dark(#e2d6c2,#2e2821);--card:light-dark(#fffaf1,#1b1813);--pine:#12392b;--sun:#f6b530;--tomato:#ee5a2c;--paper:#f5ebda}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,34px)}
+.lead{color:var(--soft);max-width:68ch;margin:8px 0 0;font-size:17px}
+.main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+.stage{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#efe6d6}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;background:#12392b;color:#f5ebda;font:700 13px/1.2 Figtree,sans-serif;padding:5px 9px;border-radius:999px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-10px}
+.lab::after{content:"";position:absolute;left:50%;bottom:-6px;width:2px;height:6px;background:#12392b}
+.now{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,250,241,.94);color:#1d1812;border-radius:14px;padding:9px 13px;font:700 15px/1.35 Figtree,sans-serif;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#5d5345;font-weight:700}
+.ctrl{display:flex;align-items:center;gap:10px;margin-top:10px}
+.ctrl button{height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Figtree,sans-serif;padding:0 16px;cursor:pointer}
+.ctrl button.play{background:var(--sun);color:#12392b;border-color:transparent;min-width:92px}
+.ctrl button:focus-visible,.steps button:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+.ctrl input{flex:1;accent-color:var(--tomato);height:44px}
+.clock{font:700 14px Figtree,sans-serif;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps button{width:100%;text-align:left;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.steps .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:800 15px Figtree,sans-serif}
+.steps b{font-size:16px;display:block}
+.steps .who{display:inline-block;font:800 11px Figtree,sans-serif;font-style:normal;background:var(--line);color:var(--ink);border-radius:999px;padding:1px 8px;margin:2px 0 2px}
+.steps .on .who{background:var(--sun);color:#12392b}
+.steps p{margin:6px 0 2px;color:var(--soft);font-size:15px}
+.steps p{display:none}
+.steps .on button{border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+.steps .on .n{background:var(--pine);color:var(--paper)}
+.steps .on p{display:block}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card.flag{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+.card.flag h2{color:var(--sun)}
+.card p{margin:8px 0 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{font-weight:700;white-space:nowrap;text-align:right}
+@media(max-width:900px){.main,.info{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{aspect-ratio:1/1}.now{font-size:14px}.lab{font-size:12px}}
+</style>
+
+<section class="band" style="padding-bottom:12px"><div class="wrap">
+  <h1>Making the oak nodes</h1>
+  <p class="lead">How the v4 node gets made when a workshop does the work: the parts, the moulding, cutting, drilling, turning the caps, your one job, and the node on the wall. Press play, scrub through a step, and on a computer drag the picture to look around.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap main">
+  <div>
+    <div class="stage" id="stage"><canvas id="cv"></canvas><div id="labels"></div><div class="now" id="now">Loading the workshop…</div><div class="load" id="load"></div></div>
+    <div class="ctrl">
+      <button type="button" id="prev" aria-label="Previous step">‹</button>
+      <button type="button" class="play" id="play">Pause</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in this step">
+      <span class="clock" id="clock">1 / 7</span>
+      <button type="button" id="next" aria-label="Next step">›</button>
+    </div>
+  </div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap info">
+  <div class="card flag">
+    <h2>How long 1,000 nodes lasts</h2>
+    <p>A kit uses 7 (Trio), 12 (Five) or 20 (Ten) nodes. With mostly Fives and a few of each other, that averages about 12 a kit, so 1,000 nodes covers roughly 80 kits once you keep a few spare.</p>
+    <div class="tbl"><table>
+      <tr><td>Selling 20 kits a month</td><td>about 4 months</td></tr>
+      <tr><td>Selling 40 kits a month</td><td>about 2 months</td></tr>
+      <tr><td>85 kits a month, the £60k pace</td><td>about 1 month</td></tr>
+      <tr><td>Only Trios / only Fives / only Tens</td><td>140 / 83 / 50 kits</td></tr>
+    </table></div>
+    <p>1,000 bodies and caps fill one medium box, and cost very roughly £1,000–2,000 at once.</p>
+  </div>
+  <div class="card">
+    <h2>The numbers on the drawing</h2>
+    <div class="tbl"><table>
+      <tr><td>Body profile</td><td>Y, three 6 mm arms at 120°</td></tr>
+      <tr><td>Groove root from centre</td><td>3.46 mm</td></tr>
+      <tr><td>Body length</td><td>84.8 mm (1.5 proud of pods)</td></tr>
+      <tr><td>Centre hole</td><td>Ø5.5 through, countersink Ø10</td></tr>
+      <tr><td>Cap</td><td>Ø30 × 9 mm, R2.5 edge</td></tr>
+      <tr><td>Cap recess</td><td>Ø23 × 1.6 mm</td></tr>
+      <tr><td>Magnet pocket</td><td>Ø10.2 × 3.1 mm</td></tr>
+      <tr><td>Magnet</td><td>10 × 3 mm neodymium</td></tr>
+      <tr><td>Screw</td><td>5 × 120 mm countersunk, zinc-plated</td></tr>
+      <tr><td>Bodies per metre</td><td>about 11</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const STEPS = [
+  {who: 'the node', title: 'The parts', desc: 'Five things per node: a wall plug, a 5 × 120 mm steel screw, an oak body, a 10 × 3 mm magnet and an oak cap.'},
+  {who: 'workshop', title: 'Run the moulding', desc: 'Square oak goes through a moulding machine and comes out as the Y profile, metres at a time. The cutters are made once to your drawing.'},
+  {who: 'workshop', title: 'Cut to length', desc: 'The moulding is cut into 84.8 mm bodies against a stop, about eleven per metre.'},
+  {who: 'workshop', title: 'Drill the bodies', desc: 'A 5.5 mm hole straight through the centre, and a countersink at the front end so the screw head sits flush.'},
+  {who: 'turner', title: 'Turn the caps', desc: 'On a lathe: bore the recess and magnet pocket, turn to 30 mm with a rounded edge, part off. Then the next.'},
+  {who: 'you', title: 'Magnets in', desc: 'A dot of glue and a 10 × 3 mm magnet in each cap. Either way up works. Or ask the workshop to do it.'},
+  {who: 'customer', title: 'On the wall', desc: 'Pencil through the box template, drill and plug, screw the body on. The pods slide in, and the cap clicks on with its magnet.'}
+];
+const list = $('steps');
+list.innerHTML = STEPS.map((s, i) => `<li><button type="button" data-i="${i}"><span class="n">${i + 1}</span><span><i class="who">${s.who}</i><b>${s.title}</b><p>${s.desc}</p></span></button></li>`).join('');
+if (!window.THREE || !THREE.OrbitControls) { $('now').textContent = 'The 3D view could not load (three.js was blocked). The steps are listed alongside.'; } else start();
+
+function start() {
+const T = THREE, D = Math.PI / 180;
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ez = x => x < .5 ? 2 * x * x : 1 - ((-2 * x + 2) ** 2) / 2;
+const k = (t, a, b) => ez(cl((t - a) / (b - a)));
+const L = (a, b, u) => a + (b - a) * u;
+const col = h => new T.Color(h).convertSRGBToLinear();
+const stage = $('stage'), cv = $('cv');
+const renderer = new T.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+renderer.outputEncoding = T.sRGBEncoding; renderer.localClippingEnabled = true;
+const scene = new T.Scene();
+const cam = new T.PerspectiveCamera(36, 1.6, 5, 8000);
+const ctl = new T.OrbitControls(cam, cv); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 120; ctl.maxDistance = 2200;
+if (matchMedia('(pointer: coarse)').matches) { ctl.enabled = false; cv.style.touchAction = 'pan-y'; }
+scene.add(new T.HemisphereLight(col('#fff6e8'), col('#7d6c58'), .62));
+const sun = new T.DirectionalLight(0xffffff, .78); sun.position.set(300, 700, 450); scene.add(sun);
+const rim = new T.DirectionalLight(0xffffff, .3); rim.position.set(-500, 250, -300); scene.add(rim);
+
+function grain(base, dark, seed) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256); let s = seed;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 110; i++) { g.strokeStyle = dark; g.globalAlpha = .05 + r() * .16; g.lineWidth = .5 + r() * 2.2; const x = r() * 256, ph = r() * 6; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= 256; y += 16) g.lineTo(x + Math.sin(y / 45 + ph) * 3, y); g.stroke(); }
+  const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.wrapS = t.wrapT = T.RepeatWrapping; return t;
+}
+const oakTexX = grain('#cfa56c', '#7a5230', 7); oakTexX.repeat.set(1 / 40, 1 / 80);
+const oakTexC = grain('#cfa56c', '#7a5230', 7); oakTexC.repeat.set(1, 3);
+const std = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color: col(c), roughness: .8}, o));
+const M = {
+  oakX: new T.MeshStandardMaterial({map: oakTexX, roughness: .72}),
+  oakC: new T.MeshStandardMaterial({map: oakTexC, roughness: .72}),
+  resin: std('#2f6b55', {roughness: .5}), resinGlass: std('#2f6b55', {roughness: .4, transparent: true, opacity: .55}),
+  steel: std('#c3c8ce', {metalness: .85, roughness: .3}), dark: std('#2b1a0f', {roughness: 1}), ring: std('#6b4423', {roughness: 1}),
+  board: std('#e2cfac'), bench: std('#e3dacb', {roughness: .95}), rail: std('#d9bf91'),
+  tool: std('#ee5a2c', {roughness: .55}), toolDark: std('#12392b', {roughness: .6}), cork: std('#c99561', {roughness: .95}),
+  wall: std('#efe9df', {roughness: 1}), plug: std('#9aa0a6'), pencil: std('#3a3a3a'), sun: std('#f6b530', {roughness: .6})
+};
+const mesh = (geo, mat, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); return m; };
+const box = (w, h, d, mat, x, y, z) => mesh(new T.BoxGeometry(w, h, d), mat, x, y, z);
+const cylX = (r, len, seg = 36) => new T.CylinderGeometry(r, r, len, seg).rotateZ(Math.PI / 2);
+const cylY = (r, len, seg = 36) => new T.CylinderGeometry(r, r, len, seg).translate(0, len / 2, 0);
+const cylZ = (r, len, seg = 36) => new T.CylinderGeometry(r, r, len, seg).rotateX(Math.PI / 2).translate(0, 0, len / 2);
+const dot = (r, mat) => new T.Mesh(new T.CircleGeometry(r, 28), mat);
+
+// finned profile: 22 mm dowel, three 120-degree V grooves, apex 3.46 mm from the axis, grooves at 90, 210, 330 degrees
+const RF = 11, AP = 3.46, tE = (-AP + Math.sqrt(AP * AP - 4 * (AP * AP - RF * RF))) / 2;
+const HALF = Math.atan2(tE * Math.sin(60 * D), AP + tE * Math.cos(60 * D));
+function finShape(n) {
+  const cut = [n > 1, n > 2, n > 0], G = [210 * D, 330 * D, 450 * D], pts = [];
+  let a = 150 * D; const P = a2 => [RF * Math.cos(a2), RF * Math.sin(a2)];
+  const arc = (from, to) => { const m = Math.max(1, Math.ceil((to - from) / (6 * D))); for (let i = 1; i <= m; i++) pts.push(P(from + (to - from) * i / m)); };
+  pts.push(P(a));
+  G.forEach((g, j) => { if (cut[j]) { arc(a, g - HALF); pts.push([AP * Math.cos(g), AP * Math.sin(g)]); a = g + HALF; pts.push(P(a)); } });
+  arc(a, 150 * D + 2 * Math.PI); pts.pop();
+  return new T.Shape(pts.map(p => new T.Vector2(p[0], p[1])));
+}
+function finGeo(n, len, axis) {
+  const g = new T.ExtrudeGeometry(finShape(n), {depth: len, bevelEnabled: false, curveSegments: 4});
+  if (axis === 'x') { g.rotateY(Math.PI / 2); g.translate(-len / 2, 0, 0); }
+  if (axis === 'y') g.rotateX(-Math.PI / 2);
+  return g;
+}
+function screw(len) {
+  const g = new T.Group();
+  g.add(mesh(cylY(2.1, len - 4), M.steel, 0, 0, 0));
+  g.add(mesh(new T.ConeGeometry(4.3, 4, 24).rotateX(Math.PI), M.steel, 0, len - 2, 0));
+  g.add(mesh(new T.ConeGeometry(2.1, 5, 12).rotateX(Math.PI), M.steel, 0, -2.5, 0));
+  const slot = box(7, 1.2, 1.2, M.dark, 0, len + .1, 0); g.add(slot); g.add(box(1.2, 1.2, 7, M.dark, 0, len + .1, 0));
+  return g;
+}
+function bench(y, w = 1600) { return mesh(new T.PlaneGeometry(w, w).rotateX(-Math.PI / 2), M.bench, 0, y, 0); }
+
+// labels drawn in HTML and projected onto the scene
+const labs = [];
+function label(step, text, pos, from, to) { const el = document.createElement('div'); el.className = 'lab'; el.textContent = text; el.hidden = true; $('labels').appendChild(el); labs.push({el, step, pos, from, to}); }
+const V = (x, y, z) => new T.Vector3(x, y, z);
+const S = [];
+
+// v4 node geometry: Y profile, three 6 mm arms, arm ends rounded r1, groove roots 3.464 from centre
+const ARM_R = 11, ARM_T = 6, APX = 3.464, BODY_L = 84.8, POD = 83.3;
+function yShape(hole) {
+  const pts = [], arc = (cx, cy, r, a0, a1, n = 5) => { for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * D; pts.push(new T.Vector2(cx + r * Math.cos(a), cy + r * Math.sin(a))); } };
+  [30, 150, 270].forEach(th => {
+    const d = [Math.cos(th * D), Math.sin(th * D)], n = [-d[1], d[0]];
+    arc(10 * d[0] - 2 * n[0], 10 * d[1] - 2 * n[1], 1, th - 90, th);
+    arc(10 * d[0] + 2 * n[0], 10 * d[1] + 2 * n[1], 1, th, th + 90);
+    pts.push(new T.Vector2(APX * Math.cos((th + 60) * D), APX * Math.sin((th + 60) * D)));
+  });
+  const s = new T.Shape(pts);
+  if (hole) { const h = new T.Path(); h.absarc(0, 0, 2.75, 0, Math.PI * 2, true); s.holes.push(h); }
+  return s;
+}
+function yGeo(len, axis, hole = true) {
+  const g = new T.ExtrudeGeometry(yShape(hole), {depth: len, bevelEnabled: false, curveSegments: 8});
+  if (axis === 'x') { g.rotateY(Math.PI / 2); g.translate(-len / 2, 0, 0); }
+  if (axis === 'y') g.rotateX(-Math.PI / 2);
+  return g;
+}
+// cap: lathe profile, axis y, flat face at y=0 (recess 23 x 1.6, magnet pocket 10.2 x 3.1), top rounded R2.5 at y=9
+function capGeo() {
+  const p = [[0, 4.7], [5.1, 4.7], [5.1, 1.6], [11.5, 1.6], [11.5, 0], [15, 0], [15, 6.5]];
+  for (let a = 0; a <= 90; a += 15) p.push([12.5 + 2.5 * Math.cos(a * D), 6.5 + 2.5 * Math.sin(a * D)]);
+  p.push([0, 9]);
+  return new T.LatheGeometry(p.map(q => new T.Vector2(q[0], q[1])), 40);
+}
+const CAPG = capGeo();
+const capMat = M.oakC.clone(); capMat.side = T.DoubleSide;
+const magGeo = cylY(5, 3);
+const YLIE = 7.732;
+
+// 1. The parts
+{
+  const g = new T.Group(); g.add(bench(-60));
+  const rig = new T.Group(); g.add(rig);
+  const plug = mesh(cylX(3.2, 30), M.plug); rig.add(plug);
+  const sc = screw(120); sc.rotation.z = -Math.PI / 2; rig.add(sc);
+  const body = mesh(yGeo(BODY_L, 'x'), M.oakX); rig.add(body);
+  const mag = mesh(magGeo.clone().rotateZ(-Math.PI / 2), M.steel); rig.add(mag);
+  const cap = mesh(CAPG, capMat); cap.rotation.z = -Math.PI / 2; rig.add(cap);
+  const home = {plug: -17, sc: -35.2, body: 42.4, mag: 84.9, cap: 83.3}, off = {plug: -150, sc: -95, body: 0, mag: 55, cap: 90};
+  const px = {};
+  label(0, 'wall plug', () => V(px.plug, 10, 0), 0, 4.2); label(0, '5 × 120 steel screw', () => V(px.sc + 60, 10, 0), 0, 4.2);
+  label(0, 'oak body, 84.8 mm', () => V(px.body, 16, 0), 0, 4.2); label(0, 'magnet', () => V(px.mag + 1.5, 12, 0), 0, 4.2); label(0, 'oak cap', () => V(px.cap + 5, 22, 0), 0, 4.2);
+  label(0, 'Y profile: the gaps are the grooves', () => V(body.position.x, body.position.y + 20, 0), 8.2, 11);
+  S.push({g, dur: 14, cam: [[30, 110, 250], [10, 5, 0]], beats: [[0, 'Each node is five things: plug, screw, oak body, magnet and oak cap.'], [4.4, 'Together they make one node, about 9 cm long.'], [7.2, 'The body is a slice of a Y-shaped oak moulding.'], [8.6, 'Its three arms sit in the gaps between pods.']],
+    update(t) {
+      const e = k(t, 4.4, 6.0) - k(t, 12, 13.4);
+      for (const key in home) px[key] = home[key] + off[key] * (1 - e);
+      plug.position.x = px.plug; sc.position.x = px.sc; mag.position.x = px.mag; cap.position.x = px.cap;
+      const lift = k(t, 7.2, 8.2) - k(t, 11, 12);
+      body.position.set(px.body + 30 * lift, 50 * lift, 30 * lift); body.rotation.y = -lift * Math.PI / 2 * .8; body.rotation.x = lift * .35;
+    }});
+}
+
+// 2. Moulding, at the workshop
+{
+  const g = new T.Group(); g.add(bench(0));
+  g.add(box(620, 70, 280, M.toolDark, 0, 35, 0));
+  const hood = box(420, 150, 240, std('#2f8f4e', {transparent: true, opacity: .28, roughness: .4}), 0, 145, 0); g.add(hood);
+  g.add(box(900, 8, 80, M.rail, -560, 66, 0)); g.add(box(900, 8, 80, M.rail, 560, 66, 0));
+  const heads = [];
+  [[0, 112, 0, 'z'], [0, 52, 0, 'z'], [0, 82, -40, 'y'], [0, 82, 40, 'y']].forEach(([x, y, z, ax], i) => {
+    const c = mesh(new T.CylinderGeometry(i < 2 ? 18 : 22, i < 2 ? 18 : 22, i < 2 ? 60 : 40, 24), M.steel, x + (i - 1.5) * 70, y + (i === 0 ? 3 : i === 1 ? -3 : 0), z + (i === 2 ? -10 : i === 3 ? 10 : 0));
+    if (ax === 'z') c.rotation.x = Math.PI / 2; heads.push(c); g.add(c);
+  });
+  const bar = new T.Group(); g.add(bar);
+  const pS = new T.Plane(new T.Vector3(-1, 0, 0), 0), pY = new T.Plane(new T.Vector3(1, 0, 0), 0);
+  const mS = M.oakC.clone(); mS.clippingPlanes = [pS]; const mY = M.oakX.clone(); mY.clippingPlanes = [pY];
+  const sq = mesh(new T.BoxGeometry(1100, 25, 25), mS); bar.add(sq);
+  const yb = mesh(yGeo(1100, 'x', false), mY); bar.add(yb);
+  bar.position.y = 82;
+  label(1, 'square oak in', () => V(Math.min(-260, bar.position.x + 300), 104, 0), .4, 99);
+  label(1, 'Y profile out', () => V(Math.max(330, bar.position.x - 300), 100, 0), 3.6, 99);
+  label(1, 'spinning cutters shape every side in one pass', V(0, 230, 0), 1.6, 99);
+  S.push({g, dur: 10, cam: t => { const x = L(-60, 160, k(t, 2, 6)); return [[x - 40, 300, 480], [x + 60, 80, 0]]; }, beats: [[0, 'At the moulding shop: planed square oak feeds into the moulder.'], [1.6, 'Four cutter heads shape all its sides at once.'], [3.6, 'The Y profile comes out the other end, metres a minute.'], [7.8, 'One cutter set, made once to your drawing and kept for repeat orders.']],
+    update(t) { bar.position.x = L(-1000, 700, t / 10); heads.forEach(h => { if (h.rotation.x) h.rotation.y += .5; else h.rotation.y += .5; }); }});
+}
+
+// 3 & 4: cut to length, and drill, at the workshop
+function sawCut(stepIdx, cfg) {
+  const g = new T.Group(); g.add(bench(-20));
+  g.add(box(460, 20, 300, M.toolDark, 0, -10, 0));
+  g.add(box(460, 60, 12, M.toolDark, 0, 30, -cfg.back - 6));
+  g.add(box(44, 230, 44, M.toolDark, 0, 95, -150));
+  const arm = new T.Group(); g.add(arm);
+  const blade = mesh(cylX(105, 2.5, 64), M.steel); arm.add(blade);
+  arm.add(mesh(new T.CylinderGeometry(113, 113, 30, 40, 1, false, 0, Math.PI).rotateZ(Math.PI / 2), M.tool));
+  arm.add(box(24, 24, 150, M.tool, 0, 40, -80)); arm.add(box(24, 70, 24, M.tool, 0, 110, 40));
+  const stop = box(16, 44, 44, M.sun, 0, 22, -cfg.back + 14); g.add(stop);
+  const pcs = cfg.pieces.map(p => { const m = mesh(cfg.geo(p), cfg.mat(p)); g.add(m); return m; });
+  const KERF = 3, sumL = cfg.pieces.reduce((a, p) => a + p.L, 0), rest = cfg.total - sumL - KERF * cfg.pieces.length;
+  const body = new T.Group(); g.add(body); body.add(mesh(cfg.restGeo(rest), cfg.restMat, -rest / 2, 0, 0));
+  body.position.y = cfg.yLie; body.rotation.x = cfg.rotLie;
+  const T0 = 1, P = cfg.per, n = cfg.pieces.length;
+  const count = {}; const pile = cfg.pieces.map(p => { const c = count[p.k] = (count[p.k] || 0) + 1; return cfg.pile(p.k, c - 1); });
+  label(stepIdx, `stop block at ${cfg.stopLabel}`, () => V(stop.position.x, 52, -cfg.back + 14), 1, 4.5);
+  (cfg.labels || []).forEach(l => label(stepIdx, l[0], l[1], l[2], l[3]));
+  S.push({g, dur: T0 + n * P + 2, cam: cfg.cam, beats: cfg.beats, update(t) {
+    const i = Math.floor((t - T0) / P), u = t - T0 - i * P, cutAt = j => T0 + j * P + .48 * P;
+    let xr;
+    if (t < T0) xr = L(-260, cfg.pieces[0].L, k(t, 0, T0));
+    else if (i < n) xr = t >= cutAt(i) ? -KERF : (i === 0 ? cfg.pieces[0].L : L(-KERF, cfg.pieces[i].L, k(u, 0, .3 * P)));
+    else xr = -KERF;
+    let x = xr;
+    cfg.pieces.forEach((p, j) => { const m = pcs[j];
+      if (t < cutAt(j)) { m.position.set(x - p.L / 2, cfg.yLie, 0); m.rotation.set(cfg.rotLie, 0, 0); x -= p.L; }
+      else { const w = k(t, cutAt(j) + .08 * P, cutAt(j) + .4 * P), q = pile[j], up = p.k === 'W' ? 0 : 1, yU = up ? p.L / 2 : cfg.yLie;
+        m.position.set(L(p.L / 2, q[0], w), L(cfg.yLie, yU, w) + 40 * Math.sin(Math.PI * w), L(0, q[2], w));
+        m.rotation.set(cfg.rotLie * (1 - w * up), 0, Math.PI / 2 * w * up); }
+    });
+    body.position.x = x;
+    const ui = i >= 0 && i < n ? u / P : 9;
+    arm.position.y = 160 - 82 * (k(ui, .3, .48) - k(ui, .53, .75));
+    blade.rotation.x += .6;
+    const Lc = i < 0 ? cfg.pieces[0].L : cfg.pieces[Math.min(i, n - 1)].L, Lp = i <= 0 ? Lc : cfg.pieces[Math.min(i - 1, n - 1)].L;
+    stop.position.x = L(Lp, Lc, k(ui, 0, .2)) + 8;
+  }});
+}
+{
+  const pieces = [{k: 'W', L: 30}]; for (let j = 0; j < 8; j++) pieces.push({k: 'B', L: BODY_L});
+  const yg = {}; const ygeo = L0 => yg[L0] || (yg[L0] = yGeo(L0, 'x', false));
+  sawCut(2, {back: 11, total: 820, per: 1.25, pieces, yLie: YLIE, rotLie: Math.PI, stopLabel: '84.8 mm',
+    geo: p => ygeo(p.L), mat: () => M.oakX, restGeo: r => yGeo(r, 'x', false), restMat: M.oakX,
+    pile: (kk, c) => kk === 'W' ? [-200, 0, 150] : [80 + (c % 4) * 34, 0, 120 + Math.floor(c / 4) * 36],
+    cam: [[-120, 420, 560], [60, 30, 60]],
+    labels: [['bodies, 84.8 mm', V(130, 105, 135), 5, 99]],
+    beats: [[0, 'The Y moulding goes against the fence and the stop.'], [1, 'Square off the end.'], [2.3, 'Then 84.8 mm lengths, one after another.'], [10, 'About eleven bodies from every metre.']]});
+}
+{
+  const g = new T.Group(); g.add(bench(-20));
+  g.add(box(260, 20, 320, M.toolDark, 0, -10, -20));
+  g.add(mesh(cylY(22, 600), M.toolDark, 0, 0, -140));
+  g.add(box(120, 90, 210, M.toolDark, 0, 560, -50));
+  const quill = new T.Group(); g.add(quill);
+  quill.add(mesh(cylY(17, 90), M.tool, 0, 0, 0)); quill.add(mesh(new T.ConeGeometry(14, 26, 24).rotateX(Math.PI), M.steel, 0, -13, 0));
+  const bit = mesh(cylY(2.6, 110), M.steel, 0, -136, 0); quill.add(bit);
+  const blk = new T.Group(); g.add(blk); blk.add(box(140, 24, 70, M.resin, 0, 12, 0));
+  const pk = new T.Mesh(new T.ShapeGeometry(yShape(false)).rotateX(-Math.PI / 2), M.dark); pk.scale.setScalar(1.05); pk.position.y = 24.2; blk.add(pk);
+  const geo = yGeo(BODY_L, 'y', false);
+  const items = [0, 1, 2].map(i => { const m = mesh(geo, M.oakX); g.add(m);
+    const h = dot(2.75, M.dark); h.rotation.x = -Math.PI / 2; h.position.y = BODY_L + .3; m.add(h);
+    const r = new T.Mesh(new T.RingGeometry(2.75, 5, 24), M.ring); r.rotation.x = -Math.PI / 2; r.position.y = BODY_L + .25; m.add(r);
+    m.userData = {h, r}; return m; });
+  const pile = i => [-150, 0, -40 + i * 34];
+  label(3, 'Ø5.5 hole, straight through', V(0, 100, 0), 1.2, 3);
+  label(3, 'countersink, front end only', V(0, 100, 0), 3, 4.4);
+  S.push({g, dur: 14, cam: [[-330, 330, 480], [-40, 90, 20]], beats: [[0, 'Each body stands in a holder, dead centre under the drill.'], [1.2, 'A 5.5 mm hole right through the middle.'], [3, 'Then a countersink so the screw head sits flush.'], [4.6, 'Next one. A workshop with a CNC router can do a tray at a time.']],
+    update(t) {
+      let qy = 0;
+      items.forEach((m, i) => { const t0 = .2 + i * 4.4, tl = t - t0;
+        const inW = k(tl, 0, .8), outW = k(tl, 3.6, 4.4), q = pile(i);
+        if (tl < 0) { m.position.set(-150, 0, 160 + i * 30); m.visible = false; }
+        else { m.visible = true; m.position.set(L(-150, 0, inW), 6 + 40 * Math.sin(Math.PI * inW) * 0, L(160, 0, inW)); if (outW > 0) m.position.set(L(0, q[0], outW), 6 + 50 * Math.sin(Math.PI * outW), L(0, q[2], outW)); if (tl > 4.4) m.position.set(q[0], 0, q[2]); }
+        const dn = k(tl, .9, 1.9) - k(tl, 2.0, 2.6); if (tl >= 0) qy = Math.min(qy, -118 * dn);
+        m.userData.h.scale.setScalar(Math.max(.001, k(tl, 1.6, 1.8))); m.userData.r.scale.setScalar(Math.max(.001, k(tl, 2.9, 3.3)));
+        if (tl > 2.6 && tl < 3.5) qy = Math.min(qy, -30 * (k(tl, 2.6, 3.0) - k(tl, 3.1, 3.5)));
+      });
+      quill.position.set(0, 260 + qy, 0); bit.rotation.y += .7;
+    }});
+}
+
+// 5. Turn the caps, at the turner
+{
+  const g = new T.Group(); g.add(bench(0));
+  g.add(box(620, 40, 140, M.toolDark, 0, 20, 0));
+  g.add(box(120, 160, 140, M.toolDark, -250, 120, 0));
+  const AX = 160;
+  const spin = new T.Group(); spin.position.y = AX; g.add(spin);
+  spin.add(mesh(cylX(40, 50), M.steel, -170, 0, 0));
+  const F = -20, CUT = 9.6;
+  const pR = new T.Plane(new T.Vector3(-1, 0, 0), 0), pC = new T.Plane(new T.Vector3(1, 0, 0), 0);
+  const mR = M.oakC.clone(); mR.clippingPlanes = [pR];
+  const cm = capMat.clone(); cm.clippingPlanes = [pC];
+  const rod = mesh(cylX(16, 150 - 0), mR, F - 75, 0, 0); spin.add(rod);
+  const capOn = mesh(CAPG, cm); capOn.rotation.z = Math.PI / 2; capOn.position.x = F; spin.add(capOn);
+  const tool = new T.Group(); tool.add(box(60, 16, 16, M.steel, 0, 0, 0)); tool.add(box(40, 30, 40, M.toolDark, 0, -20, 30)); g.add(tool);
+  const tail = new T.Group(); tail.add(box(90, 90, 110, M.toolDark, 60, -30, 0)); tail.add(mesh(cylX(5, 50), M.steel, -10, 0, 0)); tail.position.y = AX; g.add(tail);
+  const tray = box(160, 10, 90, M.resin, 40, 5, 110); g.add(tray);
+  const done = [0, 1, 2].map(i => { const m = mesh(CAPG, capMat); g.add(m); m.visible = false; return m; });
+  const C = 4.2, T0 = .3;
+  label(4, '32 mm oak rod', V(-110, AX + 24, 0), T0, 2);
+  label(4, 'bore the recess and magnet pocket', V(F + 10, AX + 22, 0), T0 + .2, T0 + 1.1);
+  label(4, 'turn to 30 mm and round the edge', V(F - 5, AX + 26, 0), T0 + 1.2, T0 + 2.6);
+  label(4, 'part off', V(F - CUT, AX + 26, 0), T0 + 2.6, T0 + 3.4);
+  S.push({g, dur: T0 + 3 * C + 1.2, cam: [[140, 380, 520], [-30, 100, 60]], beats: [[0, 'At the turner: a 32 mm oak rod spins in the lathe.'], [.5, 'A bit from the tailstock bores the recess and the magnet pocket.'], [1.5, 'The tool turns it to 30 mm and rounds the top edge.'], [2.9, 'Part it off, and the cap drops into the tray.'], [4.5, 'Then the next. A CNC lathe does this in under a minute each.']],
+    update(t) {
+      const i = cl(Math.floor((t - T0) / C), 0, 2), u = t - T0 - i * C;
+      const bore = k(u, .1, .5) - k(u, .7, 1.0); tail.position.x = L(70, F + 36, bore);
+      const tx = L(F + 4, F - CUT, k(u, 1.2, 2.5));
+      pR.constant = tx; pC.constant = -tx;
+      tool.position.set(u < 2.6 ? tx : L(F - CUT, F - CUT, 1), AX + (u < 2.6 ? 0 : 0), u < 1.2 ? 60 * (1 - k(u, .9, 1.2)) + 24 : u < 2.6 ? 24 : 24 - 8 * k(u, 2.6, 3.0) + 40 * k(u, 3.1, 3.4));
+      const parted = u > 3.0 && t >= T0;
+      capOn.visible = !parted || u > C - .01;
+      if (parted) { pR.constant = F + 4; pC.constant = -(F + 4); }
+      spin.rotation.x += .5;
+      done.forEach((m, j) => { const tj = t - (T0 + j * C + 3.0);
+        if (tj < 0) { m.visible = false; return; }
+        m.visible = true; const w = k(tj, 0, .8);
+        m.position.set(L(F, 10 + j * 38, w), L(AX, 19, w), L(0, 110, w));
+        m.rotation.set(0, 0, L(Math.PI / 2, Math.PI, w));
+      });
+    }});
+}
+
+// 6. Magnets in (you, or the workshop)
+{
+  const g = new T.Group(); g.add(bench(0));
+  const P = 46, pts = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) pts.push([(c - 1.5) * P, (r - 1) * P]);
+  g.add(box(196, 10, 150, M.resin, 0, 5, 0));
+  const caps = pts.map(([x, z]) => { const m = mesh(CAPG, capMat, x, 19, z); m.rotation.x = Math.PI; g.add(m); return m; });
+  const glue = pts.map(([x, z]) => { const d = dot(2.5, std('#f3f0e6')); d.rotation.x = -Math.PI / 2; d.position.set(x, 19 - 4.7 + .3, z); g.add(d); return d; });
+  const mags = pts.map(([x, z]) => { const m = mesh(magGeo, M.steel, x, 0, z); g.add(m); return m; });
+  label(5, 'a dot of glue in each pocket', V(-69, 40, -46), 1, 3.5);
+  label(5, 'magnet in, either way up', V(69, 50, 46), 3.8, 7);
+  S.push({g, dur: 9.5, cam: [[-40, 280, 250], [0, 15, 0]], beats: [[0, 'Your only job, unless the workshop does it: caps face down on a tray.'], [1, 'A dot of glue in each magnet pocket.'], [3.6, 'Press in a 10 × 3 mm magnet. Either way up works.'], [7.4, 'About five seconds each: 1,000 caps is an evening.']],
+    update(t) {
+      glue.forEach((d, i) => d.scale.setScalar(Math.max(.001, k(t, 1 + i * .15, 1.3 + i * .15))));
+      mags.forEach((m, i) => { const a = 3.6 + i * .25, u = k(t, a, a + .4); m.visible = t > a; m.position.y = (19 - 4.7) + 120 * (1 - u); });
+    }});
+}
+
+// 7. On the wall
+{
+  const g = new T.Group();
+  g.add(box(1000, 760, 20, M.wall, 0, 0, -10));
+  const RV = 114.3, RP = 110.85;
+  const hexShape = rot => new T.Shape([0, 1, 2, 3, 4, 5].map(j => new T.Vector2(RP * Math.cos(rot + j * 60 * D), RP * Math.sin(rot + j * 60 * D))));
+  const pods = [90, 210, 330].map(a => { const cx = RV * Math.cos(a * D), cy = RV * Math.sin(a * D);
+    const p = new T.Group(); p.add(mesh(new T.ExtrudeGeometry(hexShape((a + 180) * D), {depth: POD, bevelEnabled: false}), M.cork));
+    [90, 210, 330].forEach(b => { const d = dot(17, M.dark); d.position.set(50 * Math.cos((b + 180 + a) * D), 50 * Math.sin((b + 180 + a) * D), POD + .3); p.add(d); });
+    p.userData.c = [cx, cy]; g.add(p); return p; });
+  const pencil = dot(2.5, M.pencil); pencil.position.z = .3; g.add(pencil);
+  const hole = dot(4, M.dark); hole.position.z = .35; g.add(hole);
+  const drill = new T.Group(); drill.add(mesh(cylZ(3, 90), M.steel)); drill.add(box(60, 70, 120, M.tool, 0, 0, 150)); drill.add(box(40, 110, 40, M.toolDark, 0, -80, 180)); g.add(drill);
+  const plug = mesh(cylZ(3.2, 30), M.plug); g.add(plug);
+  const body = mesh(yGeo(BODY_L, 'z'), M.oakX); g.add(body);
+  const sc = screw(120); sc.rotation.x = Math.PI / 2; g.add(sc);
+  const capG = new T.Group(); const cp = mesh(CAPG, capMat); cp.rotation.x = Math.PI / 2; capG.add(cp);
+  const mg = mesh(magGeo, M.steel); mg.rotation.x = Math.PI / 2; mg.position.z = 1.6; capG.add(mg); g.add(capG);
+  const ring = new T.Mesh(new T.RingGeometry(18, 21, 40), new T.MeshBasicMaterial({color: col('#f6b530'), transparent: true})); ring.position.z = POD + 11; g.add(ring);
+  label(6, 'pencil mark, from the box template', V(0, 4, 2), .4, 1.6);
+  label(6, '6 mm hole and a wall plug', V(0, 6, 4), 1.8, 4.2);
+  label(6, 'oak body', V(0, 14, 85), 4.4, 6);
+  label(6, '120 mm screw, head flush', V(0, 10, 86), 6.2, 7.6);
+  label(6, 'pods slide onto the arms', V(0, 300, 90), 7.8, 11);
+  label(6, 'click: magnet grabs the screw head', V(0, 20, 95), 12.6, 14.4);
+  label(6, 'pull to take it off', V(0, 20, 140), 14.6, 16.2);
+  S.push({g, dur: 18, cam: t => { const e = k(t, 7.0, 8.2); return [[L(150, 330, e), L(90, 180, e), L(240, 480, e)], [0, 0, L(40, 50, e)]]; }, beats: [[0, 'Pencil through the hole in the box template.'], [1.6, 'Drill and push in a wall plug.'], [4.2, 'Hold the oak body on the mark.'], [5.6, 'One long screw through its centre. The head sits flush with the end.'], [7.6, 'Slide the pods in, corners between the arms.'], [11.2, 'Put the cap on. The recess drops over the end of the body…'], [12.6, '…and the magnet clicks onto the screw head.'], [14.6, 'To take a pod out, pull the cap off.']],
+    update(t) {
+      pencil.visible = t > .3; pencil.scale.setScalar(Math.max(.001, k(t, .3, .7)));
+      drill.visible = t > 1.5 && t < 3.7; drill.position.z = 250 * (1 - k(t, 1.6, 2.5)) + 300 * k(t, 3.0, 3.6) - 25 * k(t, 2.3, 2.8) * (1 - k(t, 3.0, 3.2)); drill.children[0].rotation.z += .8;
+      hole.visible = t > 2.5;
+      plug.visible = t > 3.2 && t < 4.6; plug.position.z = 120 * (1 - k(t, 3.3, 4.1)) - 30 * k(t, 3.9, 4.2);
+      body.visible = t > 4.2; body.position.z = 240 * (1 - k(t, 4.2, 5.4));
+      sc.visible = t > 5.4; sc.position.z = L(110, -35.2, k(t, 5.6, 7.4)); sc.rotation.y = -k(t, 5.6, 7.4) * 30;
+      pods.forEach((p, i) => { const a = 7.6 + i * .9, u = k(t, a, a + 1.2); p.visible = t > a; const [cx, cy] = p.userData.c; p.position.set(cx * (1 + .25 * (1 - u)), cy * (1 + .25 * (1 - u)), 320 * (1 - u)); });
+      const on = k(t, 11.2, 12.6) - k(t, 14.6, 15.4) + k(t, 15.9, 16.6);
+      capG.visible = t > 11.2; capG.position.z = POD + 220 * (1 - cl(on)) * (t < 14.6 ? 1 : .35);
+      const pulse = t > 12.6 && t < 13.4 ? (t - 12.6) / .8 : t > 16.6 && t < 17.4 ? (t - 16.6) / .8 : -1;
+      ring.visible = pulse >= 0; ring.scale.setScalar(1 + pulse * 1.6); ring.material.opacity = 1 - pulse;
+    }});
+}
+
+S.forEach((s, i) => { s.g.visible = false; scene.add(s.g); });
+
+// play loop and controls
+let cur = 0, t = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, hold = 0, last = performance.now(), tw = null, userCam = false;
+const scrub = $('scrub'), playB = $('play');
+function fit() { const a = cam.aspect; return 1.3 * (a < 1.45 ? (1.45 / a) ** .7 : 1); }
+function camAt(s, tt) { const c = typeof s.cam === 'function' ? s.cam(tt) : s.cam, f = fit(), tg = V(...c[1]); return [V(...c[0]).sub(tg).multiplyScalar(f).add(tg), tg]; }
+function go(i) {
+  S[cur].g.visible = false; cur = (i + S.length) % S.length; S[cur].g.visible = true; t = 0; hold = 0; userCam = false;
+  tw = {s: performance.now(), fp: cam.position.clone(), ft: ctl.target.clone()};
+  [...list.children].forEach((li, j) => { li.classList.toggle('on', j === cur); li.querySelector('button').setAttribute('aria-current', j === cur ? 'step' : 'false'); });
+  $('clock').textContent = `${cur + 1} / ${S.length}`;
+}
+ctl.addEventListener('start', () => { tw = null; userCam = true; });
+list.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { go(+b.dataset.i); playing = true; syncPlay(); } });
+$('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
+function syncPlay() { playB.textContent = playing ? 'Pause' : 'Play'; }
+playB.onclick = () => { playing = !playing; if (playing && t >= S[cur].dur) t = 0; syncPlay(); };
+scrub.addEventListener('input', () => { playing = false; syncPlay(); t = scrub.value / 1000 * S[cur].dur; });
+addEventListener('keydown', e => { if (e.target === scrub) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+const ro = new ResizeObserver(() => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); });
+ro.observe(stage);
+{ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+{ const [p0, t0] = camAt(S[0], 0); cam.position.copy(p0); ctl.target.copy(t0); }
+go(0); tw = null; syncPlay();
+const v = new T.Vector3();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const s = S[cur];
+  if (playing) { t += dt; if (t >= s.dur) { t = s.dur; hold += dt; if (hold > 1.8) go(cur + 1); } }
+  s.update(Math.min(t, s.dur), dt);
+  if (!userCam) { const [cp, ct] = camAt(s, Math.min(t, s.dur)); if (tw) { const u = ez(cl((now - tw.s) / 1200)); cp.lerpVectors(tw.fp, cp, u); ct.lerpVectors(tw.ft, ct, u); if (u >= 1) tw = null; } cam.position.copy(cp); ctl.target.copy(ct); cam.lookAt(ct); }
+  else ctl.update();
+  renderer.render(scene, cam);
+  const W = stage.clientWidth, H = stage.clientHeight;
+  labs.forEach(l => { const vis = l.step === cur && t >= l.from && t < l.to; if (!vis) { l.el.hidden = true; return; }
+    v.copy(typeof l.pos === 'function' ? l.pos() : l.pos).project(cam); l.el.hidden = v.z > 1;
+    l.el.style.transform = `translate(${((v.x + 1) / 2 * W).toFixed(1)}px, ${((1 - v.y) / 2 * H).toFixed(1)}px) translate(-50%, -100%)`; });
+  let b = s.beats[0][1]; s.beats.forEach(x => { if (t >= x[0]) b = x[1]; });
+  const nw = $('now'); if (nw.textContent !== b) nw.textContent = b;
+  if (document.activeElement !== scrub) scrub.value = Math.round(t / s.dur * 1000);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+}
+</script>
