@@ -1,0 +1,56 @@
+{
+ "base": {
+  "mm": [
+   128,
+   84,
+   56
+  ],
+  "ml": 119,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "tube": {
+  "mm": [
+   84,
+   84,
+   130
+  ],
+  "ml": 156,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "piston": {
+  "mm": [
+   128,
+   84,
+   80
+  ],
+  "ml": 173,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "pusher": {
+  "mm": [
+   84,
+   84,
+   146
+  ],
+  "ml": 116,
+  "valid": true,
+  "fits_M7Max": true
+ },
+ "cup": {
+  "pressed_ml": 205,
+  "hollow_ml": 26,
+  "loose_capacity_ml": 459,
+  "max_ratio": 2.24
+ },
+ "clash_mm3": {
+  "base_vs_tube": 0,
+  "base_vs_piston": 0,
+  "base_vs_cup": 0,
+  "tube_vs_piston": 0,
+  "tube_vs_cup": 0,
+  "piston_vs_cup": 0
+ }
+}
