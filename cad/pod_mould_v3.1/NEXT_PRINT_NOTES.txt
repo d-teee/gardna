@@ -16,3 +16,16 @@ Press 2 (first in the v3.1 mould, 10 Dec 2026)
   with latex scaled to about 500 ml.
 - Plan: 24 h in the mould, demould, then about a day in the airing cupboard.
 - To check: does it demould cleanly, is it dense enough, does it hold water.
+
+Press 2 results (demoulded and cured, 16 Dec 2026)
+- Geometry: the best yet. The v3.1 sleeve and push-through plate worked; edges, facets,
+  sockets, hex recess, standpipe and back grooves all came out cleanly.
+- Surface: rough. The 3-7 mm granules (mostly near 7 mm) show through as a coarse texture.
+- Water: did not hold. Water came out through the bottom.
+  To check: was it seeping through the walls, or running out of the 6 mm overflow hole
+  (which is by design once water is above the standpipe top)?
+- Fine white latex webbing visible between granules on the front faces.
+- Reading: latex coats the granules but leaves the gaps between them open, so the wall
+  behaves like a porous bonded aggregate (like wet-pour rubber crumb) and passes water.
+- Next: drop the 3-7 mm grade, use 2-3 mm plus more dust, try more latex, and seal the
+  hollow with brushed coats. Firm up the mix with small test samples before another full press.
