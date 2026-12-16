@@ -1,44 +1,77 @@
 {
  "base": {
-  "mm": [
-   128,
+  "print_mm": [
    84,
+   120,
    56
-  ],
-  "ml": 119,
-  "valid": true,
-  "fits_M7Max": true
- },
- "tube": {
-  "mm": [
-   84,
-   84,
-   130
-  ],
-  "ml": 156,
-  "valid": true,
-  "fits_M7Max": true
- },
- "piston": {
-  "mm": [
-   128,
-   84,
-   80
-  ],
-  "ml": 173,
-  "valid": true,
-  "fits_M7Max": true
- },
- "pusher": {
-  "mm": [
-   84,
-   84,
-   146
   ],
   "ml": 116,
   "valid": true,
-  "fits_M7Max": true
+  "on_plate": true,
+  "plate_xy": [
+   2.0,
+   22.0,
+   86.0,
+   142.0
+  ]
  },
+ "ring": {
+  "print_mm": [
+   80,
+   80,
+   64
+  ],
+  "ml": 73,
+  "valid": true,
+  "on_plate": true,
+  "plate_xy": [
+   179.0,
+   3.0,
+   259.0,
+   83.0
+  ]
+ },
+ "collar": {
+  "print_mm": [
+   80,
+   80,
+   66
+  ],
+  "ml": 75,
+  "valid": true,
+  "on_plate": true,
+  "plate_xy": [
+   215.0,
+   81.0,
+   295.0,
+   161.0
+  ]
+ },
+ "piston": {
+  "print_mm": [
+   84,
+   120,
+   80
+  ],
+  "ml": 223,
+  "valid": true,
+  "on_plate": true,
+  "plate_xy": [
+   90.0,
+   22.0,
+   174.0,
+   142.0
+  ]
+ },
+ "plate_gaps_mm": {
+  "base_vs_piston": 4.0,
+  "base_vs_ring": 97.3,
+  "base_vs_collar": 132.6,
+  "piston_vs_ring": 13.3,
+  "piston_vs_collar": 47.0,
+  "ring_vs_collar": 5.9
+ },
+ "job_height_mm": 80.0,
  "cup": {
   "pressed_ml": 205,
   "hollow_ml": 26,
@@ -46,11 +79,19 @@
   "max_ratio": 2.24
  },
  "clash_mm3": {
-  "base_vs_tube": 0,
+  "base_vs_ring": 0,
+  "base_vs_collar": 0,
   "base_vs_piston": 0,
   "base_vs_cup": 0,
-  "tube_vs_piston": 0,
-  "tube_vs_cup": 0,
+  "ring_vs_collar": 0,
+  "ring_vs_piston": 0,
+  "ring_vs_cup": 0,
+  "collar_vs_piston": 0,
+  "collar_vs_cup": 0,
   "piston_vs_cup": 0
+ },
+ "demould_push_mm": {
+  "piston_travel": 66.0,
+  "needed": 64.0
  }
 }
