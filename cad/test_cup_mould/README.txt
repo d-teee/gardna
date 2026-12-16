@@ -5,10 +5,10 @@ A small press for trying cork and latex recipes before committing to a full pod.
 cup 70 mm across and 60 mm tall with a 30 mm hollow 40 mm deep, so its walls and base are
 20 mm thick, the same as the pod's. Fill the hollow with water to test it.
 
-The piston's flange stops on the tube's rim, so every cup is pressed to exactly the same size
+The piston's flange stops on the collar's rim, so every cup is pressed to exactly the same size
 (about 205 ml of solid mix). The only thing that changes the density is how much loose mix you
 put in, so the compression ratio (loose volume / 205 ml) becomes a setting you control.
-The tube holds up to about 460 ml of loose cork, a ratio of about 2.2.
+The ring and collar hold up to about 460 ml of loose cork, a ratio of about 2.2.
 
 PARTS (tough resin; laid out to print together on the Photon Mono M7 Max)
   Print time on a resin printer depends on the height of the job, not on how many parts are on
